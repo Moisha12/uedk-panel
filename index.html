@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Управление экономической деятельностью и капиталом</title>
+<style>
+:root{--bg:#061116;--panel:#071a20;--line:#58c9c4;--muted:#a9c2c2;--cyan:#54e2df;--pink:#ef7898;--gold:#e5d94e;--green:#73e6a1;--red:#ef858e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#102b32,#040b10 65%);color:#d6e5e3;font:16px "Segoe UI",Times,serif}
+header{padding:16px 22px;border-bottom:1px solid #347b7a;background:#07151b;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-family:"Segoe UI",Times,serif;font-size:clamp(18px,1.65vw,24px);line-height:1.2;letter-spacing:.15px;margin:0;color:#e8f4f1;text-shadow:0 0 12px #45c9c0;max-width:590px}header small{color:#7ed9d2;letter-spacing:2px}
+button,select{background:#10282d;color:#d9eeee;border:1px solid var(--line);padding:9px 13px;cursor:pointer;font:inherit}button:hover{background:#1b4449;box-shadow:0 0 10px #45c9c077}button:active{transform:translateY(1px)}
+main{max-width:1500px;margin:auto;padding:14px;display:grid;grid-template-columns:minmax(320px,1.15fr) minmax(300px,.9fr) minmax(260px,.75fr);gap:12px}
+.panel{background:linear-gradient(145deg,rgba(8,27,33,.84),rgba(6,17,23,.90));backdrop-filter:blur(2px);border:1px solid #4b9996;box-shadow:0 0 12px #1a777044,inset 0 0 14px #143e4328;padding:12px;min-width:0}
+.panel h2{margin:-1px 0 12px;text-align:center;color:var(--cyan);font-weight:500;letter-spacing:2px;font-size:19px}
+.subhead{font-size:17px;text-align:center;margin:10px 0 7px;letter-spacing:1px}
+.metrics{display:grid;grid-template-columns:1fr auto;gap:8px;padding:4px 2px;border-bottom:1px dotted #47706f}.metrics strong{color:#fff;font-weight:500;text-align:right}
+.section{margin-top:13px;padding-top:8px;border-top:1px solid #4b9996}.section h3{margin:0 0 8px;font-size:17px;letter-spacing:1px}
+.cyan{color:var(--cyan)}.pink{color:var(--pink)}.gold{color:var(--gold)}.green{color:var(--green)}.purple{color:#b18bff}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.columns>.panel{padding:10px}
+.bar{height:9px;background:#183338;border:1px solid #366b6a;margin:5px 0 10px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#28a8a0,#8de7cb);width:50%}
+canvas{width:100%;height:190px;background:#06151a;border:1px solid #245e60;display:block}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.chart-card{background:rgba(7,23,29,.84);backdrop-filter:blur(2px);border:1px solid #245e60;padding:9px;min-width:0}
+.chart-card .chart-label{margin:2px 0 7px;font-size:14px}
+.chart-card canvas{height:185px}
+.country-identity{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.identity-title{color:var(--cyan);font-size:17px;letter-spacing:1px;margin-bottom:5px}
+.emblem-tools{display:flex;gap:12px;flex-wrap:wrap}
+.emblem-item{display:flex;align-items:center;gap:9px;padding:8px;background:#07171d;border:1px solid #245e60;min-width:220px}
+.emblem-preview{width:78px;height:58px;object-fit:contain;background:#0b252b;border:1px solid #366b6a}
+.emblem-preview.crest{width:60px;height:64px}
+.emblem-placeholder[hidden],.emblem-preview[hidden]{display:none!important}
+.emblem-placeholder{width:78px;height:58px;display:grid;place-items:center;background:#0b252b;border:1px dashed #366b6a;color:#7da6a2;font-size:10px;text-align:center;padding:4px}
+.emblem-placeholder.crest{width:60px;height:64px}
+.emblem-actions{display:flex;flex-direction:column;gap:5px;min-width:100px}
+.emblem-actions label{font-size:12px;color:var(--cyan);cursor:pointer;text-decoration:underline}
+.emblem-actions input{display:none}
+.emblem-actions button{padding:4px 7px;font-size:11px}
+.trade-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.trade-card{background:rgba(7,23,29,.84);backdrop-filter:blur(2px);border:1px solid #245e60;padding:10px;min-width:0}
+.trade-card canvas{height:220px}
+.trade-total{font-size:13px;color:var(--gold);margin:7px 0}
+.trade-legend{display:grid;grid-template-columns:1fr 1fr;gap:5px 9px;margin:8px 0;font-size:12px}
+.trade-legend-item{display:flex;align-items:center;gap:6px;min-width:0;color:#c5d9d7}
+.trade-swatch{width:9px;height:9px;flex:0 0 9px;border-radius:2px}
+.trade-edit-row{display:grid;grid-template-columns:minmax(90px,1fr) 100px auto;gap:6px;margin:6px 0}
+.trade-edit-row input{min-width:0;width:100%;background:#10282d;color:#d9eeee;border:1px solid #397574;padding:7px;font:inherit}
+.trade-edit-row button{padding:5px 8px}
+.trade-editor-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;color:#90bdb9;font-size:12px}
+@media(max-width:850px){.chart-grid,.trade-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.emblem-item{width:100%;min-width:0}.trade-edit-row{grid-template-columns:minmax(80px,1fr) 82px auto}.chart-card canvas,.trade-card canvas{height:175px}}
+.chart-label{color:var(--pink);text-align:center;font-size:17px;margin:12px 0 5px}
+.control{margin:12px 0}.control label{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;color:#c4d9d7}.control input{width:100%;accent-color:#55d4cc}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.actions button{font-size:13px;min-height:42px}
+.wide{grid-column:1/-1}.country{display:flex;justify-content:space-between;padding:8px 5px;border-bottom:1px solid #24585a;gap:8px}.country.me{color:var(--gold);background:#193238}.country span:last-child{white-space:nowrap}
+.notice{color:#90bdb9;font-size:13px;line-height:1.45}.status{padding:9px;border:1px solid #2e7775;margin-top:9px;color:#b8d5d2;min-height:38px}
+footer{text-align:center;color:#648c89;font-size:12px;padding:5px 15px 20px}
+@media(max-width:1050px){main{grid-template-columns:1fr 1fr}.right{grid-column:1/-1}.right .country{display:inline-flex;width:49%;margin-right:.5%}}
+@media(max-width:650px){main{grid-template-columns:1fr;padding:8px}.columns{grid-template-columns:1fr}.right{grid-column:auto}header{padding:12px}h1{font-size:21px}}
+
+.pee-definition{margin:12px 0;border:1px solid #347b7a;background:#07171d}
+.pee-definition summary{cursor:pointer;padding:11px 12px;color:var(--cyan);font-size:14px;letter-spacing:1px;font-weight:600;list-style:none}
+.pee-definition summary::-webkit-details-marker{display:none}
+.pee-definition summary:after{content:'＋';float:right;color:var(--gold)}
+.pee-definition[open] summary:after{content:'−'}
+.pee-def-body{padding:0 12px 12px}
+.pee-def-rule{padding:10px 11px;margin:6px 0 9px;border-left:3px solid var(--gold);background:#10282d;color:#d6e5e3;line-height:1.5;font-size:13px}
+.pee-def-table{width:100%;border-collapse:collapse;min-width:720px;font-size:13px;line-height:1.4}
+.pee-def-table th{text-align:left;color:var(--muted);padding:8px;border-bottom:1px solid #347b7a}
+.pee-def-table td{padding:8px;border-bottom:1px solid #244e50;vertical-align:top}
+.pee-def-table td:first-child{color:var(--cyan);white-space:nowrap}
+.pee-def-foot{color:#90bdb9;font-size:12px;line-height:1.45;margin:9px 0}
+
+
+.country-toolbar{display:flex;align-items:end;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.country-picker{display:flex;flex-direction:column;gap:4px;min-width:190px}
+.country-picker label{font-size:10px;letter-spacing:1.2px;color:#7ed9d2}
+.country-toolbar button,.country-toolbar select{font-size:12px;padding:8px 10px}
+.country-toolbar #yearLabel{align-self:center;color:#b8d5d2;padding:0 5px}
+@media(max-width:850px){header{align-items:flex-start}.country-toolbar{justify-content:flex-start}}
+@media(max-width:650px){.country-toolbar{width:100%;justify-content:flex-start}.country-picker{flex:1;min-width:100%}.country-toolbar button{flex:1}}
+
+
+/* Новое фоновое изображение: растянуто на весь экран и затемнено для читаемости. */
+html,body{min-height:100%;}
+body{position:relative;background:#061116;}
+body::before{content:"";position:fixed;z-index:0;inset:0;pointer-events:none;
+  background-image:linear-gradient(180deg,rgba(3,9,14,.62),rgba(3,11,16,.78)),url("data:image/webp;base64,UklGRjRBAABXRUJQVlA4IChBAABQ7QGdASpRAgwCPp1GnkmlpC0qqTS7qaATiWVDSKwM2l/9BU3n9yWQTeNNnL1nXYnIsZ/9nbD/MF8b/pv+p5Lw2/6DuSPnP9b6E3i2777pqjM0nNUAsz9dxuorwe1KP+6MEcaH02+fwIpn4uHX8xxa/Pz80KppuNza+kaKnweZo8tuPVduPSL6v5Xy7d5psZlfj06PUsZLK6SzNExCJ5ecPuuCGNolWwyfWB4uotPOajL1YaDf5pkna6AQsfYXcRmg9TNb2qcymeQbgnBqbExN590mgCEqEVi5V+XaCII7qFS0zSlSzMte1o0jP7NHAfCtNoDfSkiEAda9ZkMCZmrqzFWTnAEn/rfMBLbMYS48RYVwSXGePIbQE77b+LmT5VeA/f1d2Z2dwPX5ExTY03hsi1wf6KYMsIqW5uos70j2PkeO/tEFf9O/vSvAktshR8TXIKcgy1aPfnvqu2mo3Ovoep6WoqFpr4rDTZvArJjsL7+KqZ0xCck3viUNsIRJ5keFJddwAGLicxx7q9IiGduigmniMXJsnk8dSYNKljGFa+UQrcEhzGAa8zU5k+oRnNXbGt6F+XfyilyAkyvV8q5/0SDl/8lxzhL/2ZAcZFu5UUrFRMzYU+NGgZpj3aff1er1tTnYHntj5OEJ4ZrPoVJ1nd8vScVrLZgeqPkJE/4yF7EYkG1deS9p8nyWDOv4e9TD0HOFatHbEDpx3kwUZ68reYF7JPdijE213aMN0XACySV4S+j52f1gEpcSOJ+MzFkBf/QOz7wcGOIINqnrwAWNcIJQ4rJdNt9LM1t4LiuEwPcSxOGQAYQprb66tm/i69LNyViexkGV4TUDuM4Vkl07xZF9NPDJmIJPgpwbsYgAXcOqToEdTTZBOMVUXoHzWBEdAJkqsgmn2Y9PGWpkCneBMmdJTo6iYkeWni37ZQka3pAdO1ho7otzFi13+lX6Pzb87D/dIbwy8PZZ9sPYkjO+zwdPsoVpl5U3NMF5PyRtQ0EtUENVzqh1dth+j1hRuWhj2E3m41ASzLTbWE6ziyBBV5RYpaD6LHTKhhSqwjyhuesXRkI4V9ONQEigeIM9O8SbvJil2qNXvJWi4N9qaY1jbv1YJy9X9X+5eemPHRf+GspL4CMNiSHdw8R7pZi2WY4gpXqB2ILdHLnIUbX+poQ1PeY9QDHlGAGjsz6A8sQDbDeooLj1HtiW6P55IEBh6JxkUCxQ4/qnw7bc0WZMr8hN8+rEBGanwOA+1SCVagJw1KAf+PtA6q4vg04qCFRgPaeRy+0Qo4h6O5/a0F8vk7vb6NicA85bCDaIIqIS+4VFdsO4YRupVM6J0/PxegT9qgnAXfPXKWbX+9Oe5UK0xZXSw1oc8h354yJt4zxHPcJ2rOo51VdBYFZg4Vnv7d47LXcrNmQA+9slMdprRcp2PSI87zbVu846zjN3u2JV/Bu65P1E6MYy7ItsHotFiZa82eTSK0frgso4wMx6qSCyGY4HdZ3bweR7EpvvrwOlpdTXPozx3mr5nBcUGLrwtWW89+c/KtXhiAiqkyvmwHX2vHaU0QH7/r8YTc6dLwYSHGvO2waHWxgzIYuxX/ignIzPhHV+YkuPDxSEh+pq+vJNQWm94ovnY8oddWE9cFqFM3/5HjgBI1apbkYadxIl89q+9VyjC3EvgmJQV+qmTfuV7WHgWHyTZI6ajrP95gHJdYk8L4DJT2IdyADmrzqwqrx4c3mTgNrwKkof5NynvLWDP51YX8A9ZzMqbz46JoM2OP7eQsw346f6ePjWexWXGR/w0qDN9wTTurF46QGfGQKV/VtlTNJFzyzTuntCxRb4FMdObcANC6O4tIWV6Dfh1h4FxKBLqjc8CEC9re9+30gBTzE7QGJfQqNLk1Hfd3zQhVM89v44rrx2d9xbDQyyM7m2go1qv7bHY82s9KsW2u1KubmBe8jMUS+SCpUX38jV/O7zLxdwS2FCzBCxufatonCHf2AOn7tebsfADx2ocUQSpcVNDqj+hvsUMLCDmu7LaTWNy88JMGez4K+p45cyScdAGQp3dyHOdtyJf7K/cP4YHtsjzZgVsYdQ9CeI3/4x6YGv5E11bcr2wz2dHVUokATrKtFdWInMyfBMUx/zR3fPy/Kqu21M/6P8zn1c5012MKQbUtULxT2ASjpx6BcCxbl6Q+L9onQuyGdlz5TJJg5+iVLG7KuQMfB+u2Ml61d5P4gllVBnu6I6Ias2omM1NjdJIus4XPT6ctXIaASlnGhjoPzMLEa0eWhsYzeVswYyKDn9VBqVXthIc1KGQnHvcgfHr5y5/1JcnQgjq0MNsQXNzhtKcO1hITAeiSchlsZcUnV1blOazCXbk4xegIpfpIgbGhpue9FCLPmCkL4v9PLputYiLfwrlQ5syS+AG7tCmg8N7GPr6eCwNeC0XLUenIOpJpNNBVm/rAJbI8Vgi4XzJEti3f2UAsdlocNxtTzadsOvXKM2HuENXCdqSZ14xlzbFOFzaW4Mbxg7uTrxd7Z/ZrhyD7y40POFUT8LekDZsj0jNbqJZPi56Q5SmsA9f9fi4UhFCo2/6kJgYMfr7i7G3bM2bMO6El8duMGgsI8LoAPBUmi67vLCTWgJvGyvytjlFmtR35zFEqqdbHxnm8QTCbS2rr6cGTP1G6rFpX7jkARv/Bj57OK5/Dww+AvedWRL47kluTjSkmsb2GOdbMWMWkDx7RXwxB37Q4qUFBaYL6ieB0rvFBl03DqrFJBbfuITP3wDybQ7/1Ach+yJgoi2Zf/kmr7CLnbaL+Q/izt3MTZHVuC7WBSLGkh3121K5B/MI9aemZxvXOUxpKPTrfLXz7tSTPD1rPwMElokU/bZFo3hwjMKOE9jVO25APj5uR1+KsOEH393Jxllu/EDKze801zhN2s8SmrPHHHBka6dBLqCgb13svatuBv+NFThKn6xf9ziDn4wrryRKyfrAG+eD4OA/m1hE8I4YVd5UEmjLjR9Oi6X5nHdoSQVdTokElNK/tt28zeFtcXk1wlkbRBihKVXfl5G+l+fHvhEj+8PiyC9A5gBoAWmijAw1mRFbhwrBiKK2xfRkRMhoPtkT1J2wveEefXPB4dt/6t/ILHs4aTA7WHgUXwOqVeXt1FXnETUyeOA+rOuIfBMl+i91N/5wuS0OvF+apSUzzeY42dv8Nm/1BT//bHqahQ4vczKyImHNkhkH43HfU1w0pExfb/mJh83/o9u/xlr/n3FoUtTgi/Pi0+t2sPdjTFxy9MCh/OHDSMWYahC/nUFGitA3/uLVP7emfSzmmwjg/p01s6Q/KG5D/YDLTtmyXmdp1iZah0jkkZF3QNKzudR2cC9XFspPDcTrns3+6vxZxfH+88K5VyNDBNbWpwS7NBLYUdjx4cX1Ljx8ZkiJp1zD8k8NsyllSg+8R919nzFTKTYqsrx/U3t34kf6k+/3rvYpkNE0uvtST1t1t8QrT+RCRCWFPI+617EKabuSQZizgD/HDP0PAuoQ8eiP6QSTgX2HX+Rcuyw0RsxPo8Rf/BPatMPv4KSuVYbwBTuCZm0xSqOKHp/NUGN3ikSFAjkC9cdmSYBnxp+Z///q5tbA02Hxv2os99ZmJc4OQPmNNrZVSeMA6mOmUiKNjLlEmUg5uRia6OhR6KYE/QNpKoOdSMrTkEHZygBBXpqZIDQKvpOTyyLtWuNQU+qaFdZsVceqIq0H6i/ts7hKIL4mM09yjDHa5bzqflgGFdXToCBjYEKvrt1jojp+a0nooL72Pe8LX4MdNxl/YfQnN7/RWz4DmxPcxsD0WDDjmlwvDNC2LQNSp10uKhP7TKDpVqkpn+rNcBIMCY/mLVCrNT2wJD1H3ZRe1Zg2siNDHbq1IhngrWTgTJYAqz1yeZQbeVnGIaznzSbCM0bevj8Q8ueonKbsMC4z0mSV8U0alDKkHpfQQfyKNijdAJWfTM7/ilZ6a9ik4dXGJTiTjWsiq/D77Ne8fzPtg0GH1hVuCus/H8rT7dUC1Wfrkmrx6Mt7ieIz3+RwRRgCGKUXfgh5EMq1uZ8rZA3J4VfXfVKCEeikTZQ9F7ZTjOQH5Tgx9jTQTrapDtCFP7MgseBxYd4uEWd6uO8e7gtQpPcieH/ADtH9wqQXhJvgZTCVEtS7J5zGPLwyc+zmv2a4JpSLZp0BrfjB4zk++4wCClA68AT36Zip/FHi0YbFQJwQvKsYgmIE4uwHI/hDrp1DQUDxFJXT0vEPaq1RoBOHsw25efGxeJuQI8jEdNiuayeC1SvoCzOZmY/2XbkLz6jhU6HaEPKVjDVD6FECsB1p6U+uBp4EoiQhTCnOH7qKMXuawDNLxzcyJNy0AkI2irvmXdcgxbJyTdqT1KkN/qNmFMc7T2UjbKkvZ4rivGVe6U6NQkUNz5E39GLnfbA+Lf/PdLKSsr1FfhH/A/8/rHZkMecxUEx3TMmRmzUJ3+0XHcaFyIwHPsZ/ahMp73zXCqrt9ijEgWNF0O47PlNzgELZXdux8WGaoy3zilvLCeABsr3e5adEggN+T6nbQCWRwD3GHBfEFktf18MsXIyQ3LNvLak2NEYrPuxTZZ4p+GtpLu0ivT0OwfKsYvhDGzd/dCrF8WCB0hFPGVcVcNBYj60PIHUht5SPe1vHLE6uojXnNTDKai6eXfYSvKMto+oKb2YWiabU4zM40AZplFYkCRk1rQ+znopHLtA1T6+/nsAJsTFux6t1hEX6MF0/lzCL56gs2jHAX7CHimM+zJlJucUM0lenO1elqU5+MHRNNDtgG89f71vIA+ZOx9IN1hHn5MK9rjmtCoogqatSdmDzl4RD7/H15ZdpjqOX1Sa1lQXMWNAubk0o/FujpqFyRMhovx00LhLdjW85UoGkkOP9/huw4E4io7gyfkuerVVlUTTJoiHzXT3uYnGunAltXz2tlyQY9khnunwxBmwz9r6C+49uSFzEKLeE71XKLMsNdPtrEWta9FQeT1VvEiTe+rLFFzt9sUL/s+niHNGcCmNG0Xg+p4PSAL31I86uthSHqqz7x+aUx5S7EhWGQngaO5gwhoU94Cjqj7X/5Yoym8O6KW53rb+PeIiT7cKoMb5L6yW0q4YkB/K/cmTz2I758750ukctU/iB041SHpzJhUThD3JCFJB+rz01v/NACKKh5sJzYYvZpcJATxEHB0FZltcDupt/vPjcwZDqfnhu6Ep93a/TvRqPTXOIqzc3CZz9BGDbfG1Ak11VNZXtC6pwj/GjzVWmHqOxd0eyeVpYsvLCVGcLE4k0UEkNfuHcxIAAP7z6pbd6/Md+PDUqQ+PpizjukrjQCtsLO9rruqBNdDgHFexpUcQ6IkrcWGeQQBF61JNeSGTbUTmTsQiGPWfo8BBPLTLz3b3T0S3MSvtNztF/WktEryXFs+T9kOspIo5j9/gssamhtoxaAkTOrpNeNIamnDd5yL3T30lesOovo72oEDKQYLeJ/mUhOIwFA10lIo4zhxGOykd5ZKvHXvG5WgJOWpNJW6GCGGPE1BgdBTC4TT6iIPvHk+swxIXtmKtT2L/Bk5SJwu0oxeoRqiqHbObR7X0LHHOZcmwot6aZptYomfIu4bvLS6XXLxB//iXBmJtN5qKhY4RVgs92+sX1H16ARtK47kyPlejT8JbcAMdF4ZzojnRbJIGarqXbeP2XInx2+0Ksdp73iml4WJ9ptGeHZT07LgTo8IMG+oM+67ZEd3bZYiX7CmC6bR2oCh3gLnfUSWakqAUnOw2cV7WFv3RsWetRaVDneQ8Z5NG5gZqfHZ5DFf1nDut08MXMDyvPZRUro1BP2/+Jha2UvY/59mfr/feA8o7I99yRvkuAbKpvlaB8zc9AO2Tpu+wR4K8C3MPFtPo+O18aArGQ+abcndT5ZFR9EEBLP/F3JKCPWP4VOEcPjnc4sv/EW838WmBWE4Mle3+kIYuy0VJRBJWaxjCxEruGwetjJuWDC0o7t0bDcvL0aZDhfyTHGwxGfto6kvt8tepMSe2sJ7TRw1e+kHYHG+3wiv2RRJKYv/sYWZKwQAkj2kTk3kqtw+et3Z8o3BP5Itr+xUNniBx3PKyEKVtej0eZGt+OFj7yT93JbLu8dUZGwu5T6Q7q7GcE5zsLezzbhR0yL4pjc2B7e0JSzayAqcpsemhI0ipQYIMenJ+b1gyiwRbdtNAgOXg9JKYbmMLkKvS68fq2dDHSTSnpt5meVLcshTlWnhfOtTlUDDRF671x9kKv19wwaWvpScgdIwXBODCI2qTKLf0fqLnzVwQQIZlsdn1rhU9ltEyuEQicih1ZNKDTY7FtL6Hjw+GSiQGNunzhiL4clRkUpneqWVK6x/upRGuBwFB025tnYrpreC0JL41fPZzf7hY30lr/H/In8mC3UmGc5PETYZpOwLzHaDQtEoi7RVAozeKX2mhgYY+XZFm1vyUuONcExjj4cz7M09McsevigOZb7/HILkwadrWRKvedAiFXZknzCTL3vkQqZgn8itWLdJskFjrQAK4LvVM4nvTMsnWqLtPjf5BE2YPIjBw+ZU/Lza66RCTAgXHcNOrjAufxV5jxFG0zOxFaLBdVlWaiJS2Usrj28jOiZhCf/V1Gz3BJRJq+NrKouajLHkwNgR4e11EiPpCVftI7M6N/DEDLMQ00XgHyuHJAiwuUUPPtMGik40R6ccZxu5HJkSZ6qEDcv2S71pidDIOJGpPhq2yJ9DTZ8W9szwpPsdpzhTfWEBuLbuGiqPap9qZ1Vsm4q2eL+8w1vt+cYg/IDQqz8zDDCYtzRiNk9IutxyLDTv7rx+sQ+ngaY9lcqQmVJZXxoMbrmna1OHvgZnjEXpMtD3aBJYjyNkp1U1ZNwjkxFmdnnMWM7Qnk6pMY74sLFQxSG/ByQL5wW8CWoGT5WFKWK0x3Jcm+lPL1pOnaT0Fi/ff0lM6jG9d7JPVoKq9Pri4dvl94YIpqaFh4cCe4eVYSFKigPIxUdySQ67c1vCMoUNp/cku15wNZ8gA+kAiNVBY9Je29EmiKshh4+7bmbieZUxRfE+VHeidX1P0gY81QIE7oQ6w+cRQO+1S2E+G374x6LISvLgAg9MloZW6ew2hP9RxNndS5NN4wBZlHimQ3jQtYALv3Pj/+pwtu4S6hvMZaE61w0KpYS+CMBj+aZBJhvpAy5JpGgE9hwdnEoAsVhfrbZwCj5FcfZ+6nfA6N7n8L0HIdIEag+X1ER2MNQjNPAqLIppp/JDF1BDFHF45MTgUA94owtytoLIpwpDxUYLIkiNHEkPTCRpp8aRtIR8vfTJQ6H9OJ+TZu4GPxaA8fpY2dU10z7jgSnZFIDqVrll9FqK8vcilqc3Wp14csM3IFVwqHKGiPQ443vaqg6FFlb6vLWDNzcDxpadUjuX51CJatZG8NMaihOuP8geL9R44outBPJabQcPjxsbld9OM2eH/HHQVK2jNnNKZB9n9dbhS3K71HmKao9GaGOPI/lAbvOL0withDMH17RE50VOi9b54ZsnitFBcZ/E1mZrLty+QFf8rAiZuQJnn3n7DCkqAbXJqMEFQTpt1W0tL+hadFfrI0QeGGH9Ays7Xgv4w+fRoXZOg1H32Irj6Ot3D3Qq4ERljjx5vXNCD8ThOxu4yBc93caDERm+TxPSl1ffvAXNUO+XGltAOnCIR8LsGOjLhPRxrZKo7esb2r7gxGLHhCuglnbFiNDNJSJ1Gv475cE1cLo5dVRpxfpGc8Zw4QgVvGrwDNQdU3O9JIo/RyUH+VFFVg5l9Cqmb9xtcewYyCbMqDubS9L3zy/LwmWq8H4cxeUPr3AI+65v3Ot7H9G/FVU76NDmH03bx/rL1BnzOOk6H/H2HA1PMkko3yBoTdVvH8kIfbjaLK0BnYBGkvCA4/1FFWQyH94oDhWcTJoJn05ATTpRpcNq66aPv8Q88hQJXA2V8CG8kEAUKNymOHVwBZUS0OSPAXlI2DVWoWEeAR62IYJECvtx5AgkDba5IgiNYHfshFQC96dkZBEgw1ZR4hSIgBxMh9VWzS3nLS+oyi2LG3aarLiArnPYgos0dTEHeupCrras9R4ovWuFX50z/R+o0Nh0AQMa0VUwmwQdvDuvjTpSBYrD6I3f3N/5hJ/po7FjNbhVXWd3Tz9/iMyh1Baz2M/8A/lBmGFTUy+PIWyHySTTQySosDa+Tv/8NWWTExf4N3x0eOQTV/Ku8jCfq0CYF43c3dCqo/cdU4blOXbKfyMlQ4NmtD82Jqad3mpAR+DUvJ+hHLp3OYZXe+jbIF7GrOYLaUmqP2xGbRRFxdL6KyAVijMgE3gH5PPGAk9dcCfRuiwtLsJT0XAzaksVsaSs/fOnJYPVOhsnabPgnozib5m3GT1nb3GkCqNKmV75J33gelcFKqv5HRVRvAW0CzqUSD+xME0rwuhTdbsc8nbGyFd0hWYRBdKuv1ZMw9iVLO3cKN3/AjYJY2IqJfAi/c/VLntldwAAtt9c2A42dwb3e9BhFUtG/UMSqZTfUpBtqXgfc+ciSBqBTUFnv/Hlk5rLiKap98lZLk0QDslUHuEsHMmDWaMkeRQNrLje+VTM//nOKJSUKpwaUHFHjlGG9ri22BArhi7c77ZIWmCzo3aFj+RT5F0ScYImHuAno7N9Icx/qGmJk3Dnn+ZHW3tnaBfSR5tYcjRE4Avw2oL9lTPP+inKLvgMgi+dFdcFle/acDnseYkojP8L30JG/fAPfZCaXgp9JmB3GbxJURcwDOe20O1BaoM/V/CC7phyEMqrNPns93rL7o53XUKa4OetB9fdcTbdyOGGXgTpbyPI2Nh4Ary3itLJ6d4viNwKqcvIhZK5Sv3LMzf+d4iBwwMmFrFIhrxHBKJJZZaWwQZy5F6YAVYKH6iFTSXOoUA14Gwyu4t2f82tl3sTa7BQErr/vR893M82FRNJQcibq/k71yfX8YnZsucZo06u+abwrC8ymnbEAeGHxolIvvzPVu6tAFN2224feDMrVl6C+7KCGKsyfoGcBloajPGu3A7BAr58W1kNsxCVmFEJq4jGaKMJA0tW7kzT9cisqsD1ZZCBwHRTdx+pljUA5TKqJgKuBsNnPvFoZ7fv9DeDzmGxw6y+mKq2lZkO8VYa9wZJp+X4hx4E3zV+R1y7xQLJt1MF2NTo3ydpl7cX4bxWviX8OKdFtBu+qZW9q2s+Ahtt6DH04/BzgpXidyJzJRYmW7+nuyMQiwVBHclOgObt82RfHKkBftxyYN42MnnZnJKTSxwXH4GaPVsGjHQ+1kIwNgDP8b35ABz/dfEfBusSqLYaw9JC8osc7o2aE4JvKbVQSZudpOhxDq6g8OtNUyTBuHTXb9ONn0NWNiMBgR31AjPK0/WOafVk/b+aEfIk4REvKpu5h5btgmmxPsuzzR5EP0ZYYRe3B+myGANBWUZpD0Jg2Aq45ONztQnTVx9XR5Y5Qc3nKnXNwJ0oUUlH5SSpcwucZfZZBhSQHDzZ4zuQmh5Ul7JW4iEb0sHzyBwNEKSglDE3SNKRs3b317MgsEVp33tLdgMZicSE/bMpSPQRof+yWXttBvRVRhFuqTK3eX/60GAxSzpof4y4pP3kWgq851QZa4Ni0L5mi+2qudxqilHFVPA0WyZBomIB1f7bVU1dpNHuJdpTIpW8lpfEdakPf9Iy0bVacqPQP4qWpDHfqOCcuUtmbePCv5T/D73g3qEr8DOzQrtpAekRDpa/YR72ikE6srn3T788ebjWcdCFB57+cxlUsJHdTCGHNcf+Qt8uoNIpPK0aCie0L3gfCJGYK0XyUzCcvRNwCDnHG0edPzhkt72slWS+SbqpJd828/NdT58635IYsUkBRL2wLcfXXoz3M2SrhDGnGArBMhyaE2tqayS1xadS8M4xLFAuVYSyBA9uMCujapebVRkDQdZb5UfztDGO0Pz7ygTyxY9hhQs8k8wa4VszHcykQ9MTu7Zjshn0OiETDiJfb67gh2u0sI+9M1a9yYcAMQUwnrxq+R2mAXhN18CWQR2sBTkU1thgz7CERzpXFHu261DkPWNKiLfUf5YoRx1M1W4r/qnzk9I4tp+rLlhevNIfQUVMTnR3oO5x5TYkcLqOsi1sb+jRFKyPAfRpoDwGTQ0J0eibyU+hmr5aaysNSsrWu/zj/M7jmE+zxAo0EqsLk6yeTByJkFVKfjTT73hxZXfci6gtqa8Yhn4z1X2kQSNxWAxmXYd1oZKMEpt+7VPk/tUndEVBxef182LXriZyk+b3ZupRGLCJtE5OKCypNIqBhSN6gZv9t4QoR87xCdjs6PYvPLNLrdB4jZqNBdCu0egoRff+86KNUm7JAzERjIhwJDE9uH9Nh2HMIeyA7mHRRb62O1xtWOPZD0xz4suZSqwhiYM+612JJnrvCNjrCaGi+bWC6xWxb/xFjbHDqSiEBzUPn8gpJgcKyI/IPK0QGOPpirG//Sx90xuBYae56YXplSyQaSVKUAlKkf05V5vauuvQjen2wU7iNT873y2f2USgkSzFPBAaEakaVK4OMC5a1p3+NRv3jsSNwPrX0zb67i9CbjW4coTsBHAmauGZNcNA/H4JPGdWh91CWD8+IZscUblf/36EUYmR5HGbGY3g67lqpD2zQrGrk9YlSJmd/Xz8gnaOopEVBC/hFkHuF5h3efwXdaVN/RePgPN+CSc1T2o6iWlTJU9FV+loCib+jUQDHQ78BjbrWNZLSb6rBsqIRKrBZqD4RxRT0rzUDSBVtmFkcz4C5rWs9vH+kCyx/mf5gY7a0gtmozTfAtOAtiFE4s6QfyC5CN0O6IOIyqGYmMHDDyCcr1pRAdlX/A77+8/PAV4DWZYzKq2eksdUFbJg1yZbevo9KqMGQapUVQLhQTJWZcsu/5pGHe2INThgDf70eyi6Kq0d99Bzwb8JkmV821P9Bgf4Gi/LULi8yTd+fBBFY+agApRltcVY/oSFqEsEyE212rLR6tDS1+MKALLqjxTVbTlK8yUXDLcq/COr4blA6O2Vn2fVDZZDNM4IKcxlsVigy0YSu5DgEILANWuej2BmdtTb6wwaDTgI8GqeiCQ2vsfRVBDAqsTE3fR+prPIkPwnAgy+V8reupIycTpYMj9bBu4qkRhG+BnrLSVn+cG436Mcz2vIwiF90xsw9CBavD0Hj4aTkJRNKqbcbw71Rn5DInIj0ZSxeJWQCSL4uz16llKoCdl9QBauY93RE02WKHw0Iqo8mtADB22d8NaaXxhrZbTEFYi6pKR29KjLessGOPrN8AoiXb/C/QD4XDLCaoVuYI8qsHxW4DQUU/yAAGZ6URrsqLwLS5B09ipeSJYLA5/j7VkAKmghXDbmK/wAUrPVG2vwwylEyfsZGYaJQaOthrfzipigWX2hoR5nArgoHGkV0FJJ6sdorRL1Ur5gU4PQ6NatuquuP9qZXP0oRvnDHizDrw7OvnVjBG0pUxeHkLy4+GuxLkBOwSJcUcGLEEEi23zmAMkYFESLxBCXl47jPS49dW38zlsBW4gsuGJCR5uqvSq8qR6UAkl0NDY/cuI8GmmE62Yp6WBqvJ+qj/xG8nzbLw3XrtjnHnfyrFLYMnbU3uJnjS8VYQjo7Nj9tlKErFS1DTatjJ8Di0wzZfYorHqLCXeH1sSLM0sk0+o5ApOU0tVF3IL1/AMBO66ncI49/waJKpgEtEaBa974aoCin+Zl34kFiTBcDf6MBgyWif6kcr+DWVefmmZMN+y1gqCUvZlF/bQSsmWhg6UBAALaAXkMcBncheRgSQg9o2q14YbMZsqLh1l32vjAo4uWWCOPqqmHlWx5tcrnBffTqPwOtbi0c8mVAITu0zi8J2rbSroAIaF0PMr+g+lbkf3mJg4rbEMsGWZzuhRDnJcYiq4/dASRvDsM9EGMKa90mhPIuyCVwK/Nb2o4ZUdUsumLj/CCexCOqAZ2cDGG16cpdFVT04/BWrBvaMQ0ENXt/z/Ogil+K5sa3s/sJ51bE9WLqHRkU49Yy5tq1qr+/NbAZwYoEPaDTbyFS2EL2w8FW5uEaBXbAtJtWUxwr5gF4lw26uJOlYpK0zYi1CVfDceRdUkJ3ViH+VzjwIl/CuDVh3ZTn3aYFRPnFhadb/nqKDeDWQIDHy1jkN8WnpOHUJXgNS4vYR9y4Arw7LeuV0roRoiVZ08Vjx9YJ9KFPz2EPAUpgV/XiHZeeW4U0Px5jMVIyFKaA3AjvrpPvtMV/cWV74Z8oTHEt+1KYezKKPrZHpQv7jqsEmOwRDByRmXwLEzA1WrE3O4kOqToB9DiMtDCOZIrbwwoGBDXyiEqVOw3w7SbtmBSKxeJkcV+t6CBCJ1brcQgMaxevSnK1pujzYaK8zs+Hd4ImjVbtSjFsY/v80rwzDBVEVQOu69oACPrDzkTmXOvPWlX1B7T8Xx7foFZ4ai8gJ9lMngagSeZSvrRGJwBZ3KNq2hmXkZwEJZVo5Nq9kTIN5W7Q4A4BBJ/y8qTVl9lyPt2jjCGbu4xCoVPpqUZ/wr9JnmJmhm0qO3YJxRT9zHkwA+2vYAE3GttryhTn5hHFGqshvu3I4tJQ0zSAH2DTS78YfhzDF5sk5ntxmJPaJpVQ/DwqJf6vXRZEGjbbTMZtRhJYtf+fwZoE9ROhy/q+FCF1FVmjB6tHV2Oa04eB3f7E0kuCY1NiUmsoWuN8+6OUU6Xx6YAkqZ3rX0riwxfu0qoYq2B9L/HfQstZEoYkvQN2bskkNmb3UYdXEHKgHZIaw6HUCZKxOjefUAyJYqoGDgXGmfvGSdMk8fgZ7UxxG94ImhNKDU4JzrtS1003B7Fs6gH81EEzJf3PlTH0zshvAleNoN9IKlI6eFYqvDEiLLXnSomtlJf/RvkHc1cYOFCtqCQqwonN8RqjAuOB2OiKZ59bjGKSTY7OpQjJr8t8sBdkCc87SnHUIeYjH6RJpNibwuqRe51OKFAdXVHddU0bO715clkV7gsN1cI/R7ls7ryknCnLW4cb66uAfOWZixcSMWisZtmd7VZt6daF1WjzFzR7RWxdceQvbac3Iihq2aaShYJDbzru8Df82gAhq4+WLBy3b05Wd++vQoHcupqS4gAzm8iLHLz1Vvs+HRdxdEQIrbr5R7ppKQEaUzQp856TM39iA6+o1PjJFysM7Yi5dPECmkNxtqzqlIBwrcuYqqJJOUqjx4Ap+/iKLn/0EU0mkuFN4bcJTi69a6dkKVqf1PwqUY/cNI4fAnm1kyI5Mag0OlTqVaorjU38ivVo77PB75m9uQvirdNqzFDdfa0hn7XBsMzQiuW4aF9ipzwS8dMYbAjzGNkkIAATre7qwJAjjsfKNwplCT+kWd8moMHUvNJ/Gio4BI/mPCUG0WGleNIn/b5jAWMe6tl9gucUjsc3T61ido5F9DCsYpLD8v04Ygy2/zvvh8SkBKRaU0QCj/JBnnHVdgjPEr+RYxvoeWXpQO98QSyk+X31dMlzTgiduDQuimJlO7GpcPoPlSgJDvTM0ufuRvH3GKYMulzomXcEK5MoG1BBD9lLyJ8VxeD9YUUZ+IUWaHYC6yaNgGznOhRK97JVcB3DStJWOU7AXX74P1BCjeKaXy+vOkdE8LKQqJXTqJl0RqmB6n2kFNQbhMRuq0nJd+hP6ioXND7Ni8TrpSrxi6MSOmeA9wu0ZqALahfus/4ZqOUbZ7lLbl+yqcpvt/ubNv/0F55eqNlaRf1XSdwno6EXj6wofpDRT0aDSU4olIn0rp4Z95ogzJjWQ9pFVybEb/FjgTRilWGQgjWng3XyXTZsDtl7UP+34ow5VTxXTXwrQr5kOSGGmEuJGSwtEFj2kqyysZ6mjkdBFygM9c8kQfrTy39uFIvdWRtRNj+N9IQsXwhivGuvZK/9JNu026VFmjn1qDDE1+fURMAEDVCxlepGHKkF3hYQc5AEwkkY+MAawx8HSvZO0WrdzGUeO/gcnZ2/7yBAjJLWO/qZoZbN0vLhIxDsvZljS++hpWVJS3JJ1sxvlGATqKtXkm1ONUUi6b+/LAs6rey58GivkAtQqPaItvAXGEEzusIDY/Lz0/K8GRRmmbbAHh9HGVWF/ycAquV5Ng+ddZsj374JEpdfIWMDYACVfbAqzW0tQe6nVHu/ZkQQOkSggHQZTYxc5rk8BTC8FUyl/lD1VLB5x4GQ/6+A5xEjsU7Xb1qeu/Bbnw8gwaQcmdgctz+UTUjHPzJ3OdM7mdCSujHoiu0dW6cIGYu5S8nEEDq7MuXV2hN0O9rVaAuojNPSuGLbWqK/Lm3PnafNOCruzFtwNffezjoItOPJ8Z6C6PI93OQRic03exwM629p9OhaXlruZF89ah9LUGCJGHhN+56j5BpeLgTz5Z3zPgIET+j1Zx+8gXGS3Fm7jmC1rNDsJedFgK6jDgmnFnnmoDXBmvJ1k0B0BSYCrEvPnA58OqdV9H03ePI4Wd4Lyo1SP0x3bLDOXzla2D1adTnV/DnH/Aa74RngRepOGtmCur78u1KR6sBJA1M6xqHmuamAPiOb2lSSZzXvNaggerMNFz++3k+OCzUeVRndnrsdPentIvdqdc+/NA26tWnK7G+LesDSUwZP8nZ2OtwlzRMErfzxX6MEK7t/VNl1W6g/IqL239/nVKIt63DuXPKOPVmP+ulFxX1aNnsug8ueOJfcBWTPL5sDFQjhgkQCQutpnbm/iqI2HRVMl1WFUgYzxZmZQVjWh0w3LmSqTptxA9/DIyaseqSO3ZmODXVqs+6F5rOWtJzVe0ftqZijZPq5ndkRzWCx/2fQU2WE5uMgIaWX0H/bQokK80zvjwKS2wIbLqsNKT5Xz9644uUzSGvz0OQbtUGM4V5j+By30CabeTZYbhOh2B29+eXfAOkxS+ggkmPMlKjCzqa2l3Y2IB7czBhPk0HO/UXCSWUp/SSpScIWiNm2aoWaeGoW7ewR23oqkgSZyozzEX1NbcvvY3ILiC37KQA1C0InIYKDFOnt4YGiAiOt9g2aXQg4iSEqrZceXfT3Ly/Q6SK3c+IZqnB0ZQVvKGVungv//YmPX7upzgxLAUQy+t2KJTlu1orstCApNeZfhGHLm0ZW6Xxlf1m01DLMgSSfLv//I+L+5oVEe0+TlQRVgXN+mrH0rqy/U060kcyw5nMz5bV4fRQSiPv+90CgUS33uTMvoeIZOBWaVdgFMKBy7bm2Og1SP8iX5sXEn6gJ54tZdmMC2KBOEETfn/dqixa7T3HXVKlCoO0pRtBNP7v2rx0BPnzCnkkobcOeBIkv0r4PvyKs7prIlyx1ebzSvG6G6cx0Avh/WN2jGkT3wbwvO5RjgwtB9j1aDk6xYsN+YmVYeqtXrN4wMlCBkNIVRKJAdvbr1KmPSlrZj3n7w1GGW8juKSw/G9YP23bods83bbQazOcLfy2cw68aD9//KR1K0QohTbuaMXCdxdtdN/ELPGoynS0OnDDjgAD8TTpSYiGfcPPBZbMtxQdAa6+6OYAPhysiF3iU21rs/wsohEm0BGd0Nke9y2Gl3fFWgTjhC8qAlvQ3oGYFLyO6eblxp5E7PiPI8Zt1OrcfBM4L//LXpkqyiK8oPVFfMs8g+P1fRYXk3SFM7rq49ALiUIhdkyri07LuKlRjeWNO1v0j2aWGS2vzAgyTgo9olH+Q82RLEjCpi2jlBoLqB3ulw6odV1+ozZguUonvB/YKxE10qGSWvmhYrRmegMbFd24hgr0Fyj8zg/ZgLNbhtTMxJmDYXC7RG+cORwUl8RyZYGBf8cJX+KYz6PnLbXzN1LOAjNoFZPVwrtgOojlSqRtNkCemzWnjUkfKiOADa32KOmzIK8vgV2z2Yo5mcUg4kPrUPcxXEaVyvh2El6Eb2fNGelaZY7MpbqBGV1kt24Kn8ajA/LO45j9MUdU8CIq2X7clNobBGw/T8mU1e6lhilnBRoyiWzm6x81zq6ZraYkQdoTLIJIs9DIGsGwWGt3OgE59LnTwtyggA0DPQNaWiplHkuqcURlVzGiG7y3Jnz8r8nsZItD6WB65qY7for4GoN2Ipcwz3XMVL/ZO7Bgt8ZK/BOXPSXg+uvFRE6hmiMQmKZEy2hDaUHAW+f8F5DZ2l4NMjde28KSZuUbSqyDYxSGIdfL0arh/r9nONhZZkod8tKMkAAOcIKGXgiZncykDKmjOEKjFqCHkc6jAVkMXWQiXCGG1G+fQ89sz6j2yeheCzuwcacV/lJT294YQ4/JgYmS/4Bldt6M4KexW7YP6Ash5jK8NEaMVeEEQFEOXdsPpuSZ3vNCTL40P6n4FbcdIzIOC6TWK9p+VubrgP6UyB/oMe+AqyeTE96FZgwO+WMpWHANqTjU+0NoJ5JfLrajuo54hMWgv4XOS/nWrzZgByn9jtBBSWIiSdTZqdH14JgEsFmeHg4okKgrlZs+87hl+y0IHm1fIbRH8cittpzAq1tgv++8z8thUnZHWSt8tjf/CcMzSXj5Sf3ysV63z11Sh0Hqf7AsnlLjM0f27iwOr+tM/1tOKzlG1AN/NNGcy6KyNyoPWU8wPI512oXa0FeteOtDEbw3rroOCv2JciyDukJL52y7D0S0/PpwMFlOPxNOclwvRiZNEyb65cpD2zUIV786l1PS4liYPtaIeTix+VCP0lctNyO1oq5laTH25dPSIIQ7jHkrXSR+vo12D3tMjGuG2I1DMxN6neadPdGi7DpGV95UglyeOVW6EFdOZ36McEcqNis9J2T379Oyfep/n5lT67Fior1fbeeKT1Epp636mdKW/+QUEmyXgDZypH1Yl9u5UasPSBs6vF28KfCNd2kVVLkghLlO0SxN5bPEeOBv16WOeraKv/2zXmDQBHBx9auu8+RIDI7fOsMqXoIMRt7hRHCvubPSq1iUrYhnETBViQhl+VG4MdiYgEbKlu8lCyNt6ofTPZkmq3DJHa024+YMQr9plOvaDqLbah6Xrpv2WIRoOq4Z8jVc5yL4zJ6dqV4dzFCBmDJ60GXY5/xmWidMSOQjMFj52P2qn6o7qE4GzahivBqPw5t2fpVZHtFcIfeicSF9l9LDIyCeragXisME9e1ECzgJLHcX920r/YeP+Zm/wrKWLAB3Zg6Ue9M8sjdAKps7RmBf4v15pl9u8KVvpFSCelqr7tcvrevI6G57BE8x1gogTqsSVyNkd/9gGXCYAjMNspHyNi/qXFT0yrwr9BiNutFSOZd7Ada5qcMGPxr6QNyhnCN42AB8hLS9+NcL/ZAmXE327LPSwaDlan/EcIEtlkOE2743K3ebCg9PpJ/9q5zZApyKKHYlppXPGe6PAEXv8AqD6FN2qLqEjCXZ9ZXAS5800irsD//ai+ddonpwHn1GYRSMyK0pts2jZI8z4iPh7bFEwD6goEybAvQmvJBnlNZor3mdRl2AJ/r930Z8NqTK/hzzI58q39MsgkR2/m5haTQ1jMCo6QhBriuhicS0FUS/GehqBxyhJECv7voBt86RWWc+AYEBHCUdsFzMHqt2une0weJLxrZG6Is8RfsJ30eNInGUJe/YCOEMS5uk+v8JBuSL9myraHU6xYArAq+lDH1VOnsH0vyIrxcefMt8BkCACKr7lcl5Y2DfPIz0n7aOO471GqnufJOOBV8CpT+KjRk7+9ge1GnGLmvAMwMpmigAWV+dgxx5aKCZB7uqtmY9m1Fh98tAL1z+mP2fhBIyaduUC3TqSP7EP+YpXOSQGoiwj4jpRvFX4BRJu1ejTocCiklxHlHHJf1IubeTWAEb6I5fK/iyXLtM/ePnoy8bSNu67G7IXtz0PXQql1FTEjdhiLCJ6n/C+RciJrUxO/DxnE6Uf2S6y1+QpSHPo3GnGjUJJLK9YFMBiAymKHXwnVKJAjAufXkqx2oLSsUkGeoAhx/+QA1YB6AQm718gHp5E2kQfxoAl7rSKEEyiJE1WHrlarDysF/1EFKrgUyE1vAk/efQKcxqYfvHQbpZRC2M/sHonfNFJKtgtuOWJ6wqem3Rb80dpxNyxh69U2Jze+Ntfbc+YdTZ3XnkyVO+eOYVdN4XBfY3nbqzsUuQw71D4WkD2UNKwSgBS+BITbFV4kKLBtx8a61t9qB5p4rTea1Lqc/5ozxgXEb9yIkTmBKY6VnK4S+nju8yPkqWY/n4gaRm7RaHNN44iwUHuiPVHX2mH3nBNUmLLfMIxCCXt1gI31AfRP7YEYOUIdXE2z/qzqjD9gKDmCcwZpcEHRaJq+ryrMYytrzqVdyzFpkkJurbCuMav2IufgvCy7edo7y5GJQC5jRRpwbwAz17WzBeSB5nvwEAh+O5cdZWdqZvXIOcjX/YdTfsMFNUjnL/t4G5Fx7B+7VNNGqiRd3bBmX/aTJmjVZ9rQVHzrbdENXUsIoagJWLweAKFqh1Xpij0udqotAl8EcBjMzM7kJmR2mU6dDYA7WWf1Rw/MHliCjiRi2flzFt8vVaV6BQKZbwVyLcRfegrlJzIxriM28h9+eBcvoDCSwY9PRpEYdpWXDRQYXc93IFgg8YgDk+uD3f4sw+UMbsFkbXBGpncjE2JpBbNCO9oB+oYbyqxvJqgYxItlpAxMnXa94pk/Lpb7hT8Gnn49aTMi/0e0HEmD9q10EUwHrpLsO/NiO96FcNHvq5K7wyT0Y8NgKBpYBId7cApSE5KWO0ERkqOoJnLjnxyIVvzLq8i/qBv5/1yyHRi7nmpMGCgNyQttYPKzUECYxeaffYbHKfEkQTE9Xvz9g8aavhWRDphGsJWGmdQFLURSNlXiJCBUCy0ExDYaKmHztc68C+MG+RrSTCu0S+l7EDv9VmnxygqPQS7pqWuipI+CotjTWeb72zk3qJd7YDyMAeVVPksfwF/aoPncHneP7XVmyO07ysT2GH+SAgCKaENCiIKk6Qcnhu6aZz4bmKjWLB03DHEDZt0KAALAf5v7uIdihAvXcHasI9YitveF7yQN57bhWxnL1OdBp8sHhF/0ouTZEcWDz5BJjLioJPDZ0hUC99S3wD2ZvFFlOAcZ+r0NN+/M2LvTbD05Plk5EHq24dhqhR01hgLdsQ5dvfN93+PCkLmH1tZpCE78HLQeUhhH600FIf/f+lbIMzEfgmhqRuy00Xj3TR8/+koDmjXmtq0/qZjJTjlAQOV7I5tFHo9tW/wMtf/UaTS+SkonWfQ4zXitBENCoBXG2s02JgawqKuopL9mZfrvrhAwq6mzFvRdQ4ppvZ7d7rePF0XBnxAczpENTYJC43HTeFCdp1K/Y8DyW3LQn3WafNtAVNqeNIGHbC8My9uVLjsjNTbuyCy4Y4o1Vxdkf3OcfOdQhZF/zhTEjl7uncYBEYx9GR4ofY9P6AOTQwQ25Gf9gX8Vhjal6N8ufzd69q5t4cify8oZy4G7FVjWQGXWwPXdo9wxLfAZzzuXknTpsOUEfdng76oZVr6fE6f3GE8+Snste92/UYrOaLU3nM2f0TPcsMwUxMeyDFNuw2EgiIJ3Y0EwgqvxEZmgKt15xPV2795OHtL5a/wmJnlN1EqKk9pdZpAeYCM60fihIf+2o1MkTpd+GnuAszcV0BukoW/F4zMMXjixv/zUxvf1gxeUnEfy8zigN42EJtIw8YxulHC7gUIOs4DTs8lgfSzcvjQzX2EMObbbR3Rl5S7p724RhgFhb1UlNLPJLwDoIq0jchmH2dht6d0tL989MQ6x/qoVOfrs91/y+o48ddM/IexN37cDvFjXrB2iDvxbhrKwKI96n0jdHRaX0bjDON+VrLDlX069+DOlm2LbcqeNKxRzRCwySUr0jgl7vrUMJQs9nHXekRbK/ncdMMf9xiZa8c4szWWjIum0t80xPObKRCeQmlcl3Y7N7bDKs5LgK/YjyxpkuaQy54UIvJOrTUkNpcYwPD3/DENwdeZ47PhCXMoijP/zjCMPJszF8j2G8wfryEqVGl1Cw+fmCq7vwPXgm28P1N7jg2tXS+89fmFZhREhEdwd6KKcWMfvyx//K8jxD06qVPBOFtdOrlr5pyZnHA+3NXBtHmMpMhHz3ejHSdb/VrQ78Qz/E01V9sy6W5fn8InYs6WgDTSJvBS9z3YEgcGbu9xrjh/sR8xBg6RUbccNnP3PcihqANy1EVCZbv8UrZFX0a0C42YORjCYWABT57kS7FnJTxZkXo5axNRc/Gpu2MTgg4F2AogY09yHNeFpgntnu4ttOmCapSc+RDRK08mVrA0vfM/Mb225rOs5mOo2JsErhSMVGBV/SAPTQomaZzRc5ZGnR/DscxI9871jDKIGnUXMxtshr3/noJmFlwHrooi99aU7mo5UzO2nkmtHq+qtR00Ge5z8y27ZQVtLRLyIJaPuE8acYDm0VLob1sOU1YBfsN012yaZGTrZpmt16bBeF0veXbSsW4jM1DagQgNk6hNx6lhXV29Ecozj4ZwzSE96h7gcarQwXkHK2bdk087bJH8rcnTlzRZL3G5S8B6x39BvJNIsNQJs+8yggCczuJKmyvRy5e+m36Mz3EgCi7Cao1vEbsb1evhJHb0XNWOmkCVFciiFHiSd9TzMZmjARkhuLOX/EU5Fbt6YPz4BFP/2LdPH3Zb2pACA/qjXwpNN5StygJWOKxavB45mOwn19QlH9Zvqd19oJt53Dhv2s5wpU5uyL52kN/qZAG2r24AO5sc2EIciDvf3/YswhmgKLjqP3n67GoSR8kDD9INP6HfGSAPVoT/03cgx6JmSZPn2AjEwfW+2+At8LCFyW9A7ll/ZZAQIjphqJwRviONTyH3TgiR4wTbAOGu4XjF6XvbZSE1bhpSP/NNQe1xdqirG0yl2GBOU4ScQoxSodljp9R6RIncB3LbbAKfEsVJVikCXV0k3mSkPtErx386eC/l4vxH+jVg9nUYB7AWq2x2+NT2RmrkHRXcqeFkkxIbHYwIMDi0wznM/sgd+++UqFMbyBEwz+ZGr7LMe3n+Xd9Lw5a7QD5jLyp/haWfCo96z2yEUyrUx/16+6fYjNwoyOslAbJ9ezXghGjNMSn0HuzfeWa2zs/fTbLCshadStWbfPUJuRI/uGM/VJLFGcrjbTHyuWoYarrYPxtZp3Wdkv2K9sW6av4JWeidyG5aGDq3Ikm4N50rJEqMuaxG+jDf17/Hz+DQuvoVxU7aA+/CyI0UDcoPqvwmQLLHG7a+a6daBu2Gij2R7CW9CBm6SLyoGnaUr5dBWXw/FTNK9c+WtJTQO8AuJaG0pQfvcUc/FjLQ6sdyYyJRESvv3bBvuERxNWav7ZcjkzhhfJFpOHhjEKDE/OjaoakE7MAwV6iVHQ7jLlvJ57xhQ7UP5hcaiJH6GBE5VHu2SVtj6zJpInozH6shpyCHoJi51KAGpR/NEFL4EqEUYp7lnU2DintNWNdricCHEysS2zK1MdZ8HuCumkYXLudzqdCgrZTjkFKnfusUAwQIh56TecCaMj4qGGS/bHuRccn/tSxrq4aBfYJKS1pUqU8Ssiude5ne9nyrC4Ch4XmvbQv++wFduVJ5CpwCAUu7Pmbf4XumuCAGZwXezDjAxpxFKLmIAcJJbq6t8ZSCGPQRLT/qPgJjYkeGwMll/DH4xdYiFibyfX2MgETGFLZPkKC+oZLzAb6wEGXlWCX3J1Q2rnVwEPXP9+H1gfvrhQaCeIPp2avujZXU0DVpbMaoSAShLWSNCdq3ufnHFD5B066DnfijTNIGYyooGme1fDL7L90hljbDjoKEIa+5SewvqEUCVJf6ImfxNkk8zZqChdRB+B+hZzVvCZf8xo8j5CSwv2AsBHxTTrJQW4u/h9TC48uUZ9fT2eX3ZXaIPerxwbic77/2kfm3/Nm1/qb/iQ/m/+bNr/U2O76MW98lbv0IYle8jg9fkuY7GK8g549O4t/l2IB3kb5eELApNvs6XqzdIAGhZGtw1MPtPXPXGGWz1BtP2qkmdhbQPSzUPAIBqqQ4uDgaAUv0J6Omp+fpYjZRxFAJcSH6Uh3QFwklvjgVX8uXLVbjQyzZBocVUGYGsx9886VZTRpJcMmdPJsfdRzVpfWsgvfoarOeCmaQedSkWAPBcGuK0FA/hkldvDp9dWQFGuKJPmBNnOaajlghPh7D5Uv4gn2N4aswOTTb2mBfIFk4Uo+lWqDZUFxiNaO5vUvX1GHwjtqsIY1lxEyIPWewsXDwr6jsaajhi1t4uQN+gO2o1xNNS8WcV6gz9s13iEmLzFcRmxM4JtIGyGrwkHUP0+k6KvBXyM7XTh8flNef7VGqfTvPRbFHpCR/yGEsDHCQ3NGA3dgnHNIWa2SLsYQdb/+F//S0rXa/71nujGCh6gg14XvaE6h+zqQ5g1H7Gp4k3BKGVEbIru/N+fNTuAA=");
+  background-size:100% 100%;background-position:center center;background-repeat:no-repeat;
+}
+header,main,footer{position:relative;z-index:1;}
+header{background:linear-gradient(90deg,rgba(7,21,27,.88),rgba(7,21,27,.72));backdrop-filter:blur(3px);}
+/* Декоративная полоса с тремя векторными сценами: казначейство, промышленность, торговля. */
+.atmosphere-panel{padding:8px 10px;background:linear-gradient(90deg,rgba(7,19,24,.82),rgba(10,31,37,.78));}
+.atmosphere-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+.atmosphere-card{position:relative;min-height:92px;overflow:hidden;border:1px solid rgba(208,170,91,.58);border-radius:3px;background:linear-gradient(110deg,rgba(7,20,25,.52),rgba(6,17,23,.84));}
+.atmosphere-card svg{position:absolute;inset:0;width:100%;height:100%;opacity:.82;}
+.atmosphere-card span{position:absolute;left:12px;bottom:7px;color:#f0d7a0;text-shadow:0 1px 5px #000;font-size:14px;letter-spacing:1.2px;font-weight:bold;}
+.atmosphere-card:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,9,13,.44),transparent 80%);pointer-events:none;}
+.budget-control{margin:11px 0 13px;}
+.budget-control label{align-items:flex-start;}
+.budget-value{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap;}
+.budget-value small{font-size:11px;color:var(--gold);font-weight:normal;}
+.budget-share-track{height:4px;margin-top:3px;background:rgba(27,57,61,.9);border-radius:5px;overflow:hidden;}
+.budget-share-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#d2a44e,#f1d27b);transition:width .12s ease;}
+.budget-other-row{display:flex;justify-content:space-between;gap:8px;padding:7px 3px;border-bottom:1px dotted #47706f;color:#c4d9d7;font-size:13px;}
+.budget-other-row strong{text-align:right;color:var(--gold);font-weight:normal;}
+.budget-share-total{display:flex;justify-content:space-between;gap:8px;color:var(--green);font-size:12px;margin:6px 2px 2px;}
+.currency-mark{font-family:"Segoe UI",Times,serif;font-weight:700;color:var(--gold);letter-spacing:.02em;}
+@media(max-width:650px){.atmosphere-strip{grid-template-columns:1fr;}.atmosphere-card{min-height:72px;}}
+body,button,input,select,textarea{font-family:"Segoe UI",Times,serif;}
+
+/* Windows 11 / Fluent Design: Mica surfaces, acrylic blur, rounded geometry and calm accent blue. */
+:root{
+ --bg:#0b1220;--panel:rgba(25,34,49,.78);--line:rgba(255,255,255,.14);
+ --muted:#aab8ca;--cyan:#8bc9ff;--pink:#ff8ca8;--gold:#f3c878;--green:#80d6ad;--red:#ff858e;
+ --win-accent:#60cdff;--win-accent-soft:rgba(96,205,255,.16);--win-border:rgba(255,255,255,.12);
+}
+html{background:#0b1220;scroll-behavior:smooth;}
+body,button,input,select,textarea{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:normal;}
+body{color:#f1f5fb;background:linear-gradient(145deg,#111827,#0b1423 65%,#101b2d);font-size:14px;line-height:1.45;}
+body::before{filter:saturate(.72) brightness(.68);opacity:.84;}
+header{position:relative;z-index:5;margin:10px 12px 0;padding:14px 20px;gap:14px;align-items:center;
+ background:rgba(24,33,48,.82);backdrop-filter:blur(32px) saturate(150%);-webkit-backdrop-filter:blur(32px) saturate(150%);
+ border:1px solid rgba(255,255,255,.13);border-bottom-color:rgba(255,255,255,.18);border-radius:16px;
+ box-shadow:0 10px 34px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.06);}
+h1{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-size:25px;font-weight:650;letter-spacing:.2px;color:#f5f8ff;text-shadow:none;}
+header small{font-size:11px;color:#a8c9e8;letter-spacing:1.2px;}
+header .notice{color:#9baec5!important;font-size:11px!important;}
+main{position:relative;z-index:1;max-width:1680px;padding:14px;gap:12px;}
+.panel,.chart-card,.trade-card{background:rgba(25,35,51,.76);backdrop-filter:blur(26px) saturate(145%);-webkit-backdrop-filter:blur(26px) saturate(145%);
+ border:1px solid var(--win-border);border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.045);}
+.panel{padding:15px;}
+.panel h2{color:#eaf3ff;text-align:left;font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-size:17px;font-weight:650;letter-spacing:0;margin:0 0 12px;padding:0 0 9px;border-bottom:1px solid rgba(255,255,255,.09);}
+.subhead{font-size:14px;text-align:left;font-weight:650;letter-spacing:0;margin:12px 0 7px;}
+.metrics{padding:6px 3px;border-bottom:1px solid rgba(255,255,255,.075);gap:10px;color:#cbd6e5;}
+.metrics strong{color:#f4f7fc;font-variant-numeric:tabular-nums;}
+.section{border-top:1px solid rgba(255,255,255,.11);padding-top:12px;margin-top:14px;}
+.section h3{font-size:14px;font-weight:650;letter-spacing:0;}
+button,select{background:rgba(52,68,91,.72);color:#f5f8fc;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:550;box-shadow:0 1px 2px rgba(0,0,0,.12);transition:background .16s ease,border-color .16s ease,transform .12s ease;}
+button:hover{background:rgba(76,105,143,.62);border-color:rgba(130,190,240,.42);box-shadow:0 5px 16px rgba(0,0,0,.16);}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--win-accent);outline-offset:2px;}
+button:active{transform:scale(.985);}
+.country-toolbar{gap:8px;align-items:center;}
+.country-picker label{color:#abc3dc;font-size:10px;letter-spacing:.7px;font-weight:650;}
+.country-toolbar #yearLabel{color:#e6edf7;padding:7px 10px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(255,255,255,.045);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.country-toolbar select{min-width:190px;}
+.country-toolbar #nextYear{background:rgba(0,103,192,.72);border-color:rgba(96,205,255,.38);}
+.country-toolbar #nextYear:hover{background:rgba(0,120,212,.9);}
+.country-toolbar #deleteCountry{color:#ffb4b4;}
+.chart-grid{gap:12px;}
+.chart-card{padding:12px;}
+.chart-card .chart-label{font-family:"Segoe UI",sans-serif;font-size:13px;font-weight:650;text-align:left;color:#cbdcf1;}
+canvas{background:rgba(8,14,24,.42);border:1px solid rgba(255,255,255,.08);border-radius:9px;}
+.chart-card canvas,.trade-card canvas{border:0;background:transparent;}
+.control label{color:#d2ddeb;}
+.control input[type=range]{accent-color:var(--win-accent);cursor:pointer;}
+.budget-share-track,.bar{background:rgba(255,255,255,.09);border:0;border-radius:20px;overflow:hidden;}
+.budget-share-track span{background:linear-gradient(90deg,#1688d4,#60cdff);border-radius:20px;}
+.bar span{background:linear-gradient(90deg,#1688d4,#60cdff);border-radius:20px;}
+.budget-value small{color:#9fcff0;}
+.budget-other-row{border-bottom:1px solid rgba(255,255,255,.075);color:#cbd6e5;}
+.budget-other-row strong{color:#f1cb80;}
+.budget-share-total{color:#9fd7bb;}
+.notice{color:#aabbd0;line-height:1.5;}
+.status{border:1px solid rgba(96,205,255,.22);background:rgba(31,67,91,.24);border-radius:10px;color:#d4e6f8;}
+.country{border-bottom:1px solid rgba(255,255,255,.08);border-radius:7px;}
+.country.me{color:#a9dcff;background:rgba(0,120,212,.14);}
+.country-identity{border-radius:14px;}
+.identity-title{color:#9bd5ff;font-size:13px;font-weight:700;letter-spacing:.4px;}
+.emblem-item{background:rgba(12,21,34,.5);border:1px solid rgba(255,255,255,.1);border-radius:10px;}
+.emblem-preview,.emblem-placeholder{border-radius:7px;background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.16);}
+.atmosphere-panel{padding:10px;}
+.atmosphere-card{border:1px solid rgba(255,255,255,.13);border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.2);}
+.atmosphere-card span{font-family:"Segoe UI",sans-serif;font-size:10px;font-weight:650;letter-spacing:.3px;background:rgba(10,17,28,.76);}
+.pee-definition{background:rgba(14,24,38,.68);border:1px solid rgba(255,255,255,.13);border-radius:10px;overflow:hidden;}
+.pee-definition summary{color:#b8ddff;font-size:13px;letter-spacing:0;}
+.pee-def-rule{background:rgba(60,85,112,.25);border-left-color:var(--win-accent);border-radius:0 8px 8px 0;}
+.pee-def-table th,.pee-def-table td{border-color:rgba(255,255,255,.1);}
+.pee-def-table td:first-child{color:#a8d7ff;}
+.trade-legend-item{color:#d1dceb;}
+.trade-edit-row input{background:rgba(9,17,28,.72);color:#f2f6fc;border:1px solid rgba(255,255,255,.16);border-radius:7px;font-family:"Segoe UI",sans-serif;}
+.trade-card{border-radius:12px;}
+footer{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;max-width:1648px;min-height:44px;margin:2px auto 16px;padding:9px 16px;
+ color:#b8c6d9;background:rgba(25,35,51,.78);backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);
+ border:1px solid rgba(255,255,255,.12);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);font:12px "Segoe UI",sans-serif;}
+footer:before{content:"⊞";color:var(--win-accent);font-size:20px;font-weight:700;}
+@media(max-width:1050px){header{margin:8px 8px 0;}footer{margin:2px 8px 12px;}}
+@media(max-width:650px){header{border-radius:12px;margin:6px 6px 0;padding:12px;}h1{font-size:18px;}main{padding:8px;gap:9px;} .panel{padding:11px;} .country-toolbar #yearLabel{width:100%;text-align:center;}footer{margin:4px 8px 10px;}}
+
+
+
+/* WINDOWS 11 + MODERN STOCK-EXCHANGE TERMINAL: square geometry, Mica and market data. */
+:root{
+ --bg:#080f1b;--panel:rgba(13,23,38,.88);--win-accent:#47b8ff;--win-accent-soft:rgba(71,184,255,.13);
+ --win-border:rgba(123,177,218,.22);--muted:#91a9c1;--cyan:#76cfff;--green:#19d6a0;--red:#ff667d;--gold:#e6bd70;
+ --market-grid:rgba(116,164,203,.09);
+}
+*,*::before,*::after{border-radius:0!important;}
+html{background:#070e19;}
+body{color:#e8f1fb;background:linear-gradient(135deg,#0b1422 0%,#091321 55%,#111b2b 100%);font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;}
+body::before{filter:saturate(.38) brightness(.42) contrast(1.08);opacity:.56;}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--market-grid) 1px,transparent 1px),linear-gradient(90deg,var(--market-grid) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.68),transparent 82%);}
+header{position:relative;z-index:5;margin:0;padding:13px 20px;background:rgba(8,16,28,.94);border:0;border-bottom:1px solid rgba(71,184,255,.48);box-shadow:0 6px 24px rgba(0,0,0,.34);backdrop-filter:blur(28px) saturate(145%);}
+h1{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-size:clamp(18px,1.8vw,25px);font-weight:680;letter-spacing:.1px;color:#f2f7ff;text-shadow:0 0 18px rgba(71,184,255,.16);max-width:680px;}
+header small{color:#7fbce8;letter-spacing:1.5px;font-weight:650;}
+header .notice{color:#8da7c1!important;}
+main{max-width:1720px;gap:11px;padding:13px;}
+.panel,.chart-card,.trade-card{background:linear-gradient(145deg,rgba(16,28,45,.94),rgba(9,18,31,.94));border:1px solid var(--win-border);box-shadow:0 8px 26px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035);backdrop-filter:blur(26px) saturate(135%);}
+.panel{padding:14px;position:relative;}
+.panel:before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:2px;background:linear-gradient(180deg,var(--win-accent),transparent 70%);opacity:.45;pointer-events:none;}
+.panel h2{color:#e7f2ff;font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-size:16px;font-weight:700;letter-spacing:.55px;text-align:left;border-bottom:1px solid rgba(119,174,217,.16);padding-bottom:9px;margin-bottom:12px;}
+.subhead,.section h3{font-family:"Segoe UI Variable Text","Segoe UI",sans-serif;font-weight:700;letter-spacing:.4px;}
+.metrics{border-bottom:1px solid rgba(130,168,204,.12);color:#bfcee0;}
+.metrics strong{color:#eff6ff;font-weight:650;font-variant-numeric:tabular-nums;}
+.section{border-top:1px solid rgba(120,169,211,.18);}
+button,select,input,textarea{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;}
+button,select{background:linear-gradient(180deg,rgba(37,59,84,.95),rgba(24,41,62,.95));color:#edf6ff;border:1px solid rgba(112,179,229,.32);box-shadow:0 1px 3px rgba(0,0,0,.26);font-size:12px;font-weight:650;padding:8px 11px;transition:background .14s,border-color .14s,box-shadow .14s;}
+button:hover{background:linear-gradient(180deg,rgba(47,83,117,.98),rgba(29,57,84,.98));border-color:rgba(91,190,255,.72);box-shadow:0 0 0 1px rgba(71,184,255,.16),0 4px 14px rgba(0,0,0,.24);}
+button:active{transform:translateY(1px);}
+button:disabled,input:disabled,select:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #47b8ff;outline-offset:2px;}
+.country-toolbar{gap:7px;}
+.country-toolbar #nextYear{background:linear-gradient(180deg,#087bc2,#075b96);border-color:#3ea7e9;color:#fff;}
+.country-toolbar #adminToggle{border-color:rgba(25,214,160,.5);color:#b4ffe4;}
+.country-toolbar #adminToggle.is-active{background:linear-gradient(180deg,#087a61,#075542);border-color:#19d6a0;color:#e5fff5;}
+.country-toolbar #deleteCountry{color:#ffb5c1;}
+.country-toolbar #yearLabel{border:1px solid rgba(115,170,215,.24);background:rgba(18,34,53,.86);color:#d8eaff;padding:7px 10px;}
+.market-ribbon{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(12px,2.1vw,30px);flex-wrap:wrap;min-height:34px;padding:6px 16px;background:rgba(8,19,32,.96);border-bottom:1px solid rgba(71,184,255,.23);color:#9cb4cd;font:600 10px "Segoe UI Variable Text","Segoe UI",sans-serif;letter-spacing:.55px;}
+.market-ribbon span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;}
+.market-ribbon b{color:#e8f4ff;font-size:11px;font-variant-numeric:tabular-nums;}
+.market-ribbon-brand{color:#7bcaff!important;letter-spacing:1.4px;}
+.market-ribbon-brand i{font-style:normal;color:#19d6a0;border:1px solid rgba(25,214,160,.35);padding:1px 4px;font-size:9px;}
+.market-ribbon-live{margin-left:auto;color:#8aa7c2!important;}
+.market-ribbon-live i,.admin-status-dot{width:7px;height:7px;display:inline-block;background:#19d6a0;box-shadow:0 0 8px rgba(25,214,160,.7);}
+.chart-grid{gap:10px;}
+.chart-card{padding:10px;border-top:2px solid rgba(71,184,255,.38);}
+.chart-card .chart-label{color:#c6def5;font-weight:700;letter-spacing:.4px;}
+canvas{border:1px solid rgba(114,164,206,.16);background:rgba(4,12,22,.55);}
+.control label{color:#c6d6e8;}
+.control input[type=range]{accent-color:#47b8ff;}
+.budget-share-track,.bar{background:rgba(136,172,209,.13);border:0;}
+.budget-share-track span,.bar span{background:linear-gradient(90deg,#087fc5,#52c5ff);}
+.notice{color:#9db1c7;}
+.status{background:rgba(11,39,62,.65);border:1px solid rgba(71,184,255,.28);color:#d9ecff;}
+.country{border-bottom:1px solid rgba(117,166,208,.16);}
+.country.me{background:rgba(0,120,212,.16);color:#a7ddff;}
+.country-identity{border:1px solid var(--win-border);}
+.emblem-item{background:rgba(9,18,31,.72);border:1px solid rgba(120,171,214,.22);}
+.emblem-preview,.emblem-placeholder{background:rgba(4,12,22,.82);border:1px solid rgba(120,171,214,.25);}
+.atmosphere-panel{background:rgba(12,22,36,.9);}
+.atmosphere-card{border:1px solid rgba(100,160,210,.32);box-shadow:inset 0 0 24px rgba(13,37,60,.26);}
+.atmosphere-card span{background:rgba(6,15,27,.88);color:#cfeaff;letter-spacing:.8px;}
+.pee-definition{background:rgba(9,20,34,.88);border:1px solid rgba(120,171,214,.2);}
+.pee-definition summary{color:#9bd7ff;}
+.pee-def-rule{background:rgba(35,68,99,.3);border-left-color:#47b8ff;}
+.trade-edit-row input{background:rgba(4,13,24,.92);color:#eaf4ff;border:1px solid rgba(120,171,214,.3);}
+.trade-legend-item{color:#c5d6e9;}
+footer{background:rgba(8,17,29,.94);border:1px solid rgba(71,184,255,.23);color:#9db3cb;box-shadow:0 6px 20px rgba(0,0,0,.26);}
+footer:before{color:#47b8ff;}
+/* Administrator console */
+.admin-console{background:linear-gradient(145deg,rgba(13,27,45,.98),rgba(7,16,28,.98));border-color:rgba(71,184,255,.42);}
+.admin-console[hidden]{display:none!important;}
+.admin-console-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.admin-kicker{font:700 10px "Segoe UI Variable Text","Segoe UI",sans-serif;letter-spacing:1.7px;color:#60c5ff;margin-bottom:5px;}
+.admin-console-head h2{font-size:18px;margin-bottom:6px;}
+.admin-status{display:flex;align-items:center;gap:8px;padding:7px 10px;background:rgba(25,214,160,.08);border:1px solid rgba(25,214,160,.28);font-size:10px;font-weight:800;letter-spacing:.7px;color:#a8f4d8;}
+.admin-warning{padding:9px 11px;margin:10px 0 14px;border-left:3px solid #e6bd70;background:rgba(230,189,112,.08);color:#d8c69f;font-size:11px;line-height:1.5;}
+.admin-block{margin-top:13px;padding-top:12px;border-top:1px solid rgba(119,174,217,.18);}
+.admin-block h3{margin:0 0 10px;color:#8fd3ff;font-size:12px;letter-spacing:1px;font-weight:800;}
+.admin-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.admin-fields-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+.admin-field{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0;padding:9px 10px;background:rgba(5,14,25,.66);border:1px solid rgba(113,163,208,.2);color:#c7d8ea;font-size:11px;}
+.admin-input-wrap{display:flex;align-items:center;gap:8px;}
+.admin-input-wrap input{min-width:0;width:100%;padding:7px 8px;background:#081626;color:#f2f8ff;border:1px solid rgba(96,177,237,.38);font:600 13px "Segoe UI Variable Text","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;}
+.admin-input-wrap small{flex:0 0 auto;color:#83b9e2;font-size:10px;white-space:nowrap;}
+.admin-budget-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px;}
+.admin-checkbox{display:flex;align-items:flex-start;gap:8px;margin-top:12px;color:#b9cde0;font-size:11px;line-height:1.5;}
+.admin-checkbox input{accent-color:#47b8ff;margin-top:2px;}
+.admin-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:15px;}
+.admin-apply{background:linear-gradient(180deg,#087fc5,#075c95);border-color:#43b7ff;}
+@media(max-width:900px){.admin-fields,.admin-budget-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){.admin-fields,.admin-fields-2,.admin-budget-grid{grid-template-columns:1fr;}.market-ribbon-live{margin-left:0;}.admin-actions button{width:100%;}}
+
+
+.admin-login-dialog{width:min(440px,calc(100vw - 28px));padding:0;border:1px solid rgba(71,184,255,.55);background:linear-gradient(145deg,#13243a,#081321);color:#eaf4ff;box-shadow:0 24px 80px rgba(0,0,0,.62);}
+.admin-login-dialog::backdrop{background:rgba(1,7,14,.76);backdrop-filter:blur(8px);}
+.admin-login-form{padding:22px;}
+.admin-login-form h2{margin:0 0 10px;color:#eaf4ff;font-size:17px;letter-spacing:.5px;}
+.admin-login-label{display:block;margin:16px 0 6px;color:#9bd7ff;font-size:10px;font-weight:800;letter-spacing:1.2px;}
+.admin-login-form input{width:100%;padding:11px 12px;border:1px solid rgba(96,177,237,.45);background:#071321;color:#fff;font:600 14px "Segoe UI",sans-serif;outline:none;}
+.admin-login-form input:focus{border-color:#47b8ff;box-shadow:0 0 0 2px rgba(71,184,255,.18);}
+.admin-login-error{min-height:20px;margin-top:8px;color:#ff9da8;font-size:12px;}
+.admin-login-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;}
+.admin-login-foot{padding-top:12px;margin:12px 0 0;border-top:1px solid rgba(119,174,217,.16);color:#819ab4;font-size:10px;line-height:1.5;}
+.emblem-actions.is-locked label{opacity:.42;pointer-events:none;cursor:not-allowed;text-decoration:none;}
+
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Управление экономической деятельностью и капиталом</h1><small>ГОСУДАРСТВЕННАЯ ЭКОНОМИЧЕСКАЯ ПАНЕЛЬ</small><div class="notice" style="margin-top:5px">ВАЛЮТА: ℑ · 1 ℑ ≈ 0,222 USD · ИГРОВОЙ ШАГ: 14 ДНЕЙ</div></div>
+  <div class="country-toolbar">
+    <div class="country-picker"><label for="countrySelect">ТЕКУЩЕЕ ГОСУДАРСТВО</label><select id="countrySelect" aria-label="Выбрать государство"></select></div>
+    <button id="addCountry" type="button">＋ Страна</button>
+    <button id="renameCountry" type="button">Переименовать</button>
+    <button id="deleteCountry" type="button">Удалить</button>
+    <button id="adminToggle" type="button" class="admin-toggle" aria-pressed="false" title="Ввести код администратора">🔒 Войти как администратор</button>
+    <span id="yearLabel" title="Дата и номер текущего 14-дневного игрового периода">01 янв. 2026 · период 1</span>
+    <button id="nextYear" title="Продвинуть экономическую симуляцию на 14 дней">Следующие 2 недели&nbsp;›</button>
+    <button id="reset">Сброс</button>
+  </div>
+</header>
+<div class="market-ribbon" aria-label="Сводка рыночных показателей">
+  <span class="market-ribbon-brand">MARKET WATCH <i>14D</i></span>
+  <span>ВВП <b id="marketGdp">—</b></span>
+  <span>ГОСДОЛГ <b id="marketDebt">—</b></span>
+  <span>БЕЗРАБОТИЦА <b id="marketUnemployment">—</b></span>
+  <span>КЛЮЧЕВАЯ СТАВКА <b id="marketRate">—</b></span>
+  <span class="market-ribbon-live"><i></i> ДАННЫЕ ПРОФИЛЯ</span>
+</div>
+
+<dialog id="adminLoginDialog" class="admin-login-dialog" aria-labelledby="adminLoginTitle">
+  <form id="adminLoginForm" class="admin-login-form">
+    <div class="admin-kicker">SECURE ACCESS / ADMINISTRATOR</div>
+    <h2 id="adminLoginTitle">ВХОД В РЕЖИМ АДМИНИСТРАТОРА</h2>
+    <p class="notice">Введите код доступа, чтобы открыть ручное редактирование экономических показателей и административные настройки.</p>
+    <label class="admin-login-label" for="adminAccessInput">КОД ДОСТУПА</label>
+    <input id="adminAccessInput" type="password" autocomplete="current-password" required maxlength="100" placeholder="Введите код администратора">
+    <div id="adminLoginError" class="admin-login-error" role="alert" aria-live="polite"></div>
+    <div class="admin-login-actions">
+      <button type="button" id="adminLoginCancel">Отмена</button>
+      <button type="submit" class="admin-apply">Войти</button>
+    </div>
+    <p class="admin-login-foot">Обычная экономическая панель остаётся доступна без входа.</p>
+  </form>
+</dialog>
+
+<main>
+<section class="panel wide atmosphere-panel" aria-label="Иллюстрации экономической системы">
+  <div class="atmosphere-strip">
+    <div class="atmosphere-card" role="img" aria-label="Здание государственного казначейства">
+      <svg viewBox="0 0 420 110" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="bankSky" x2="0" y2="1"><stop stop-color="#45515a"/><stop offset="1" stop-color="#17272d"/></linearGradient><linearGradient id="bankGold" x2="0" y2="1"><stop stop-color="#e8cb85"/><stop offset="1" stop-color="#80633c"/></linearGradient></defs>
+        <rect width="420" height="110" fill="url(#bankSky)"/><circle cx="340" cy="22" r="17" fill="#d7b56e" opacity=".55"/>
+        <path d="M0 94H420" stroke="#b89053" stroke-width="2"/><path d="M42 45L165 12L288 45Z" fill="url(#bankGold)" stroke="#f1d89b" stroke-width="2"/>
+        <rect x="55" y="45" width="220" height="43" fill="#263a40" stroke="#c6a36a" stroke-width="2"/>
+        <path d="M67 47V87M105 47V87M143 47V87M181 47V87M219 47V87M257 47V87" stroke="#d5bb83" stroke-width="12"/>
+        <path d="M67 47V87M105 47V87M143 47V87M181 47V87M219 47V87M257 47V87" stroke="#52676b" stroke-width="7"/>
+        <rect x="45" y="88" width="240" height="7" fill="#a98755"/><rect x="30" y="96" width="270" height="5" fill="#6e593e"/>
+        <path d="M0 104L420 104" stroke="#5d756f" stroke-width="5" opacity=".6"/>
+      </svg><span>ГОСУДАРСТВЕННОЕ КАЗНАЧЕЙСТВО</span>
+    </div>
+    <div class="atmosphere-card" role="img" aria-label="Промышленное производство и электростанции">
+      <svg viewBox="0 0 420 110" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="factorySky" x2="0" y2="1"><stop stop-color="#354c56"/><stop offset="1" stop-color="#14272c"/></linearGradient></defs>
+        <rect width="420" height="110" fill="url(#factorySky)"/><circle cx="340" cy="18" r="18" fill="#c49d61" opacity=".35"/>
+        <path d="M0 98H420" stroke="#9f8455" stroke-width="3"/><path d="M24 98V60L82 39L82 58L133 35V98Z" fill="#263c42" stroke="#bd9b62" stroke-width="2"/>
+        <path d="M148 98V52L192 36V52L232 34V98Z" fill="#30454a" stroke="#c1a06b" stroke-width="2"/>
+        <path d="M274 98V48H314V98Z" fill="#293b40" stroke="#b8935c" stroke-width="2"/>
+        <path d="M58 62V13H75V55M172 52V8H190V44M294 48V4H312V40" fill="#48585a" stroke="#d0ac72" stroke-width="2"/>
+        <path d="M62 8C40 -2 69 -8 53 -16M181 3C158 -8 190 -16 170 -25M303 0C281 -9 315 -18 294 -29" fill="none" stroke="#d6d2c4" stroke-width="7" opacity=".25"/>
+        <g fill="#d5b77d" opacity=".7"><rect x="37" y="72" width="10" height="9"/><rect x="56" y="72" width="10" height="9"/><rect x="92" y="72" width="10" height="9"/><rect x="161" y="66" width="12" height="10"/><rect x="194" y="66" width="12" height="10"/><rect x="285" y="62" width="11" height="11"/><rect x="303" y="62" width="11" height="11"/></g>
+      </svg><span>ПРОМЫШЛЕННОСТЬ И ЭНЕРГЕТИКА</span>
+    </div>
+    <div class="atmosphere-card" role="img" aria-label="Морской торговый порт и грузовые суда">
+      <svg viewBox="0 0 420 110" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="portSky" x2="0" y2="1"><stop stop-color="#45515b"/><stop offset="1" stop-color="#14282f"/></linearGradient></defs>
+        <rect width="420" height="110" fill="url(#portSky)"/><path d="M0 75H420V110H0Z" fill="#183b46"/><path d="M0 86Q45 80 90 87T180 87T270 87T360 86T420 87" fill="none" stroke="#7aa7a5" stroke-width="2" opacity=".5"/>
+        <path d="M55 62H295L267 89H88Z" fill="#263f47" stroke="#c29f65" stroke-width="2"/><rect x="93" y="36" width="39" height="25" fill="#af8350"/><rect x="135" y="36" width="39" height="25" fill="#d1ad6e"/><rect x="177" y="36" width="39" height="25" fill="#6c8c8a"/><rect x="219" y="36" width="39" height="25" fill="#b58a54"/>
+        <path d="M74 32V7M74 10L119 32M74 10L38 32M300 75V8M300 12L350 38M300 12L273 38" stroke="#d1b27b" stroke-width="3" fill="none"/><path d="M294 8H307M68 7H80" stroke="#e7d09c" stroke-width="3"/>
+        <path d="M0 104H420" stroke="#b39463" stroke-width="3"/><path d="M330 30V67M346 38V67M362 21V67" stroke="#78918f" stroke-width="3"/>
+      </svg><span>МЕЖДУНАРОДНАЯ ТОРГОВЛЯ</span>
+    </div>
+  </div>
+</section>
+
+<section class="panel wide country-identity">
+  <div>
+    <div class="identity-title">АТРИБУТЫ ГОСУДАРСТВА</div>
+    <strong id="activeCountryName">Ваша страна</strong>
+    <div class="notice">Флаг и герб сохраняются отдельно в профиле выбранной страны.</div>
+  </div>
+  <div class="emblem-tools">
+    <div class="emblem-item">
+      <div id="flagPlaceholder" class="emblem-placeholder">ФЛАГ НЕ ЗАГРУЖЕН</div>
+      <img id="flagPreview" class="emblem-preview" alt="Флаг государства" hidden>
+      <div class="emblem-actions"><strong>Флаг</strong><label for="flagUpload">Загрузить изображение</label><input id="flagUpload" type="file" accept="image/*"><button type="button" id="removeFlag">Убрать флаг</button></div>
+    </div>
+    <div class="emblem-item">
+      <div id="crestPlaceholder" class="emblem-placeholder crest">ГЕРБ НЕ ЗАГРУЖЕН</div>
+      <img id="crestPreview" class="emblem-preview crest" alt="Герб государства" hidden>
+      <div class="emblem-actions"><strong>Герб</strong><label for="crestUpload">Загрузить изображение</label><input id="crestUpload" type="file" accept="image/*"><button type="button" id="removeCrest">Убрать герб</button></div>
+    </div>
+  </div>
+</section>
+<section class="panel">
+  <h2>ЭКОНОМИКА ГОСУДАРСТВА</h2>
+  <div class="subhead green">ВВП</div>
+  <div class="metrics"><span>Общий ВВП</span><strong id="gdp">1 979,32 млрд ℑ</strong></div>
+  <div class="metrics"><span>Рост ВВП за 2 недели</span><strong id="growth">0,00%</strong></div>
+  <div class="subhead pink">ГОСУДАРСТВЕННЫЙ ДОЛГ</div>
+  <div class="metrics"><span>Национальный долг</span><strong id="debt">623,47 млрд ℑ</strong></div>
+  <div class="metrics"><span>Ключевая ставка</span><strong id="interest">2.00%</strong></div>
+  <div class="subhead gold">ДЕФИЦИТ И РЕЗЕРВЫ</div>
+  <div class="metrics"><span>Годовой дефицит</span><strong id="deficit">141,89 млрд ℑ</strong></div>
+  <div class="metrics"><span>Ликвидные резервы</span><strong id="reserves">90,09 млрд ℑ</strong></div>
+  <div class="section">
+    <h3 class="cyan">ГОСУДАРСТВЕННЫЕ ДОХОДЫ</h3>
+    <div class="metrics"><span>Налог на доходы</span><strong id="incomeTaxRevenue">532,43 млрд ℑ</strong></div>
+    <div class="metrics"><span>Налог на бизнес</span><strong id="businessTaxRevenue">116,67 млрд ℑ</strong></div>
+    <div class="metrics"><span>Другие доходы</span><strong id="otherRevenue">98,65 млрд ℑ</strong></div>
+    <div class="metrics"><span>Всего доходов</span><strong id="revenue">747,48 млрд ℑ</strong></div>
+    <div class="metrics"><span>Всего расходов</span><strong id="spending">889,37 млрд ℑ</strong></div>
+  </div>
+  <div class="section">
+    <h3 class="pink">СОЦИАЛЬНЫЕ ПРОГРАММЫ</h3>
+    <div class="metrics"><span>Здравоохранение</span><strong id="healthVal">135,14 млрд ℑ</strong></div>
+    <div class="metrics"><span>Образование</span><strong id="educationVal">112,61 млрд ℑ</strong></div>
+    <div class="metrics"><span>Безопасность</span><strong id="policeVal">40,54 млрд ℑ</strong></div>
+    <div class="metrics"><span>Пенсии</span><strong id="pensionVal">108,11 млрд ℑ</strong></div>
+    <div class="metrics"><span>Социальные расходы</span><strong id="socialTotal">396,40 млрд ℑ</strong></div>
+    <div class="metrics"><span>Уровень бедности</span><strong id="poverty">20.4%</strong></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>ГРАФИКИ И ДЕЙСТВИЯ</h2>
+  <div class="chart-grid">
+    <div class="chart-card"><div class="chart-label green">ВВП · млрд ℑ</div><canvas id="gdpChart" width="600" height="220"></canvas></div>
+    <div class="chart-card"><div class="chart-label">НАЦИОНАЛЬНЫЙ ДОЛГ · млрд ℑ</div><canvas id="debtChart" width="600" height="220"></canvas></div>
+    <div class="chart-card"><div class="chart-label gold">БЕЗРАБОТИЦА · %</div><canvas id="unemploymentChart" width="600" height="220"></canvas></div>
+    <div class="chart-card"><div class="chart-label purple">КЛЮЧЕВАЯ СТАВКА · %</div><canvas id="keyRateChart" width="600" height="220"></canvas></div>
+  </div>
+  <div class="section">
+    <h2>ЭКОНОМИЧЕСКИЕ РЕШЕНИЯ</h2>
+    <div class="actions">
+      <button id="payDebt">Погасить долг −22,52 млрд ℑ</button>
+      <button id="invest">Инвестировать в ВВП −22,52 млрд ℑ</button>
+      <button id="stimulus">Стимулировать бизнес</button>
+      <button id="austerity">Сократить расходы</button>
+    </div>
+    <div class="status" id="message">Вы — глава государства. Принимайте решения и следите за балансом бюджета.</div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>ГОСУДАРСТВЕННЫЙ БЮДЖЕТ</h2>
+  <div class="notice">Распределяйте бюджет по 15 направлениям. Суммы бюджета указаны в годовом выражении, а на каждом 14-дневном шаге доходы и расходы учитываются пропорционально (1/26 года). Налоги от действующих ПЭЕ автоматически включаются в государственные доходы.</div>
+  <div class="control"><label>Подоходный налог <b id="incomeTaxText">18%</b></label><input id="incomeTax" type="range" min="5" max="40" value="18"></div>
+  <div class="control"><label>Налог на бизнес <b id="businessTaxText">25%</b></label><input id="businessTax" type="range" min="5" max="50" value="25"></div>
+  <div class="notice" style="margin:8px 0 5px">У каждой статьи показаны сумма и доля от общего заложенного бюджета; проценты пересчитываются автоматически при движении ползунков.</div>
+  <div id="budgetControls"></div>
+  <div class="budget-other-row"><span>Прочие обязательные расходы</span><strong id="budgetOtherText">1,98 млрд ℑ · 0,2%</strong></div>
+  <div class="metrics"><span>Общий заложенный бюджет</span><strong id="budgetSum">889,37 млрд ℑ</strong></div>
+  <div class="budget-share-total"><span>Распределение средств</span><strong id="budgetPercent">100,0% распределено</strong></div>
+  <button id="apply" style="width:100%;margin-top:9px">Утвердить бюджет</button>
+  <div class="section">
+    <h2>ПОКАЗАТЕЛИ СТРАНЫ</h2>
+    <div class="metrics"><span>Одобрение правительства</span><strong id="approval">62%</strong></div>
+    <div class="bar"><span id="approvalBar" style="width:62%"></span></div>
+    <div class="metrics"><span>Безработица</span><strong id="unemployment">6.2%</strong></div>
+    <div class="metrics"><span>Инфляция</span><strong id="inflation">3.1%</strong></div>
+    <div class="metrics"><span>Экономическая мощь</span><strong id="power">72 / 100</strong></div>
+  </div>
+  <div class="section"><h2>ТОП ЭКОНОМИК</h2>
+    <div id="ranking"></div>
+  </div>
+</section>
+
+<section class="panel wide" id="productionPanel">
+  <h2>ПРОИЗВОДСТВЕННЫЙ СЕКТОР · ПЭЕ</h2>
+  <div class="notice">ПЭЕ — стандартизированный производственный комплекс, который за один игровой год при полной загрузке способен выпускать установленный объём товаров или услуг. Это не обязательно одна физическая фабрика: в зависимости от отрасли единица может представлять предприятие, группу объектов или объединённую сеть производств.</div>
+  <details class="pee-definition" open>
+    <summary>ЧТО СЧИТАЕТСЯ ОДНОЙ ПЭЕ? · ОПРЕДЕЛЕНИЕ И ПРИМЕРЫ</summary>
+    <div class="pee-def-body">
+      <div class="pee-def-rule"><strong>Правило учёта:</strong> 1 ПЭЕ = производственный комплекс стандартного масштаба с определёнными трудовыми ресурсами, оборудованием и годовой мощностью. Количество ПЭЕ показывает число таких стандартных комплексов в отрасли, а не количество отдельных станков, магазинов или юридических лиц.</div>
+      <div class="notice">Размер ПЭЕ различается между отраслями: шахта, электростанция и сервисная сеть не обязаны быть одинаковыми по числу работников или стоимости выпуска. Их объединяет сопоставимая роль — каждая имеет заданную базовую годовую мощность.</div>
+      <div style="overflow-x:auto;margin-top:8px">
+        <table class="pee-def-table">
+          <thead><tr><th>Отрасль</th><th>Что представляет 1 ПЭЕ</th><th>Норматив работников</th><th>Базовый годовой выпуск*</th></tr></thead>
+          <tbody>
+            <tr><td>Промышленность</td><td>Крупный завод или группа производственных цехов: металл, техника, оборудование, потребительские товары</td><td>1 200</td><td>5,41 млрд ℑ</td></tr>
+            <tr><td>Добыча</td><td>Шахта, карьер или нефтегазовый промысел с добывающей и первичной перерабатывающей инфраструктурой</td><td>650</td><td>4,05 млрд ℑ</td></tr>
+            <tr><td>Сельское хозяйство</td><td>Агропромышленный кластер: хозяйства, техника, фермы и первичное хранение урожая</td><td>900</td><td>2,93 млрд ℑ</td></tr>
+            <tr><td>Энергетика</td><td>Электростанция или группа генерирующих объектов с обслуживающей инфраструктурой</td><td>420</td><td>3,60 млрд ℑ</td></tr>
+            <tr><td>Строительство</td><td>Строительная организация с техникой, бригадами и годовой программой строительства</td><td>1 000</td><td>4,50 млрд ℑ</td></tr>
+            <tr><td>Транспорт и логистика</td><td>Региональная транспортно-логистическая сеть: парк транспорта, терминалы, склады и персонал</td><td>800</td><td>3,38 млрд ℑ</td></tr>
+            <tr><td>Услуги</td><td>Совокупность организаций торговли, финансов, ИТ и деловых/бытовых услуг стандартного масштаба</td><td>1 400</td><td>3,15 млрд ℑ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pee-def-foot">* Базовый годовой выпуск — условная стоимость продукции или услуг одной ПЭЕ при 100% загрузке и нормативной эффективности, до вычета промежуточных затрат. Все суммы переведены из долларов США в ℑ по курсу 1 ℑ = 0,222 USD. Это игровой норматив, а не реальная статистика. В расчёте ВВП учитывается добавленная стоимость, а не весь валовый выпуск.</p>
+      <div class="pee-def-rule"><strong>Не считаются отдельной ПЭЕ:</strong> один работник, станок, отдельный магазин, грузовик или участок дороги. Они являются частью комплекса либо инфраструктурой. Школы, больницы, армия и госуправление в текущей версии учитываются через государственные расходы; для них можно позднее ввести отдельные непроизводственные/общественные мощности.</div>
+    </div>
+  </details>
+  <div class="columns" style="margin-top:12px">
+    <div class="panel">
+      <div class="subhead green">МОЩНОСТЬ ЭКОНОМИКИ</div>
+      <div class="metrics"><span>Всего ПЭЕ</span><strong id="peeTotal">0</strong></div>
+      <div class="metrics"><span>Номинальный выпуск</span><strong id="peeOutput">0,00 млрд ℑ</strong></div>
+      <div class="metrics"><span>Добавленная стоимость</span><strong id="peeValueAdded">0,00 млрд ℑ</strong></div>
+      <div class="metrics"><span>Занятость в ПЭЕ</span><strong id="peeJobs">0</strong></div>
+      <div class="metrics"><span>Налоговые поступления от ПЭЕ</span><strong id="peeTaxes">0,00 млрд ℑ</strong></div>
+    </div>
+    <div class="panel">
+      <div class="subhead gold">ВОЗМОЖНОСТИ РАСШИРЕНИЯ</div>
+      <div class="metrics"><span>Стоимость строительства 1 ПЭЕ</span><strong id="peeBuildCost">от 1,58 млрд ℑ</strong></div>
+      <div class="metrics"><span>Доступные резервы</span><strong id="peeAvailable">90,09 млрд ℑ</strong></div>
+      <div class="metrics"><span>Эффективность мощностей</span><strong id="peeEfficiency">85%</strong></div>
+      <div class="notice" style="margin-top:8px">Строительство оплачивается из ликвидных резервов. Новые ПЭЕ увеличивают производственный потенциал, занятость, ВВП и налоговую базу.</div>
+    </div>
+  </div>
+  <div class="section">
+    <h3 class="cyan">ОТРАСЛЕВАЯ СТРУКТУРА</h3>
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;min-width:650px">
+        <thead><tr style="color:var(--muted);text-align:left;border-bottom:1px solid #347b7a">
+          <th style="padding:8px">Отрасль</th><th>Количество ПЭЕ</th><th>Выпуск</th><th>Добавленная стоимость</th><th>Работники</th><th>Управление</th>
+        </tr></thead>
+        <tbody id="peeRows"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="status" id="peeMessage">Управляйте количеством ПЭЕ: строительство расширяет экономику, а ликвидация сокращает её производственные возможности.</div>
+</section>
+
+<section class="panel wide" id="tradePanel">
+  <h2>ВНЕШНЯЯ ТОРГОВЛЯ · ТОРГОВЫЕ ПАРТНЁРЫ</h2>
+  <div class="notice">Укажите годовой объём экспорта и импорта по каждому государству-партнёру. Круговые диаграммы автоматически показывают долю каждого партнёра в соответствующем торговом потоке. Суммы задаются в млрд ℑ.</div>
+  <div class="trade-grid" style="margin-top:12px">
+    <div class="trade-card">
+      <div class="subhead green">СТРУКТУРА ЭКСПОРТА</div>
+      <canvas id="exportsPie" width="600" height="250"></canvas>
+      <div class="trade-total" id="exportsTotal">Экспорт: 0,00 млрд ℑ</div>
+      <div class="trade-legend" id="exportsLegend"></div>
+      <div class="trade-editor-head"><span>Партнёры и объём экспорта</span><button type="button" data-trade-add="exports">＋ Добавить</button></div>
+      <div id="exportsRows"></div>
+    </div>
+    <div class="trade-card">
+      <div class="subhead pink">СТРУКТУРА ИМПОРТА</div>
+      <canvas id="importsPie" width="600" height="250"></canvas>
+      <div class="trade-total" id="importsTotal">Импорт: 0,00 млрд ℑ</div>
+      <div class="trade-legend" id="importsLegend"></div>
+      <div class="trade-editor-head"><span>Партнёры и объём импорта</span><button type="button" data-trade-add="imports">＋ Добавить</button></div>
+      <div id="importsRows"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="panel wide admin-console" id="adminPanel" hidden>
+  <div class="admin-console-head">
+    <div>
+      <div class="admin-kicker">CONTROL ROOM / STATE TERMINAL</div>
+      <h2>КОНСОЛЬ АДМИНИСТРАТОРА</h2>
+      <p class="notice">Прямое редактирование экономических параметров выбранного государства. Все изменения сохраняются в его отдельном профиле.</p>
+    </div>
+    <div class="admin-status"><span class="admin-status-dot"></span><span id="adminStatusText">АДМИН-РЕЖИМ АКТИВЕН</span></div>
+  </div>
+  <div class="admin-warning">Код доступа блокирует административный интерфейс в обычном режиме, но проверяется внутри HTML-файла. Для настоящей защиты от участников RP, которые могут открыть исходный код страницы, понадобится серверная авторизация.</div>
+  <div class="admin-block">
+    <h3>01 / ОСНОВНЫЕ ЭКОНОМИЧЕСКИЕ ПОКАЗАТЕЛИ</h3>
+    <div class="admin-fields" id="adminCoreFields"></div>
+  </div>
+  <div class="admin-block">
+    <h3>02 / НАЛОГИ И ГОСУДАРСТВЕННЫЙ БЮДЖЕТ</h3>
+    <div class="admin-fields admin-fields-2" id="adminTaxFields"></div>
+    <div class="admin-budget-grid" id="adminBudgetFields"></div>
+    <label class="admin-checkbox"><input type="checkbox" id="adminBudgetSync" checked> После редактирования статей автоматически рассчитать общие расходы как сумму 15 статей и прочих обязательных расходов</label>
+  </div>
+  <div class="admin-block">
+    <h3>03 / ПРОИЗВОДСТВЕННЫЕ ЕДИНИЦЫ ПЭЕ</h3>
+    <div class="admin-fields admin-fields-2" id="adminPeeFields"></div>
+  </div>
+  <div class="admin-actions">
+    <button type="button" id="adminReload">Загрузить текущие значения</button>
+    <button type="button" id="adminApply" class="admin-apply">Применить изменения и сохранить</button>
+  </div>
+  <div class="status" id="adminMessage" role="status">Готово к редактированию текущего государства.</div>
+</section>
+
+</main>
+<footer>Управление экономической деятельностью и капиталом · Симуляционный шаг — 14 дней · Все значения условные</footer>
+<script>
+// Валюта модели: все денежные значения внутри расчётов и сохранений — в ℑ.
+// Заданный пользователем курс: 1 ℑ = 0,222 доллара США.
+const USD_PER_IMPERIAL=0.222;
+const USD_TO_IMPERIAL=1/USD_PER_IMPERIAL;
+const usdToImperial=value=>Number(value)*USD_TO_IMPERIAL;
+const money=n=>(Number(n)||0).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' млрд ℑ';
+const short=n=>(Number(n)||0).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1})+' млрд ℑ';
+const CURRENCY_VERSION=2;
+const ACTION_COST=usdToImperial(5);
+const OTHER_MANDATORY_EXPENSES=usdToImperial(0.44);
+const TIME_MODEL_VERSION=1;
+const SIMULATION_STEP_DAYS=14;
+const SIMULATION_STEPS_PER_YEAR=365/SIMULATION_STEP_DAYS;
+const initial={year:2026,simDate:'2026-01-01',periodIndex:1,timeModelVersion:TIME_MODEL_VERSION,gdp:usdToImperial(439.41),debt:usdToImperial(138.41),reserves:usdToImperial(20),revenue:usdToImperial(165.94),spending:usdToImperial(197.44),poverty:20.4,approval:62,unemployment:6.2,inflation:3.1,power:72,keyRate:2.0,growth:0,annualizedGrowth:3.5,periodGrowth:0,currencyVersion:CURRENCY_VERSION,gdpHistory:[usdToImperial(439.41)],debtHistory:[usdToImperial(138.41)],unemploymentHistory:[6.2],keyRateHistory:[2.0],historyDates:['2026-01-01'],tradePartners:{exports:[],imports:[]}};
+const COUNTRY_DB_KEY='economicSimCountriesV1'; // сохраняем прежний ключ, чтобы не потерять имеющиеся профили
+const deepCopy=value=>JSON.parse(JSON.stringify(value));
+let legacyState=null;
+try{legacyState=JSON.parse(localStorage.getItem('economicSimSave')||'null');}catch(e){legacyState=null;}
+let countryStore=null;
+try{countryStore=JSON.parse(localStorage.getItem(COUNTRY_DB_KEY)||'null');}catch(e){countryStore=null;}
+if(!countryStore||!Array.isArray(countryStore.countries)||!countryStore.countries.length){
+  countryStore={currentId:'country-1',countries:[{id:'country-1',name:'Ваша страна',state:legacyState||deepCopy(initial)}]};
+}
+// Санируем профили и выполняем одноразовый переход старых долларов в ℑ
+// сразу для ВСЕХ стран. Это исключает разные валютные масштабы после переключения.
+countryStore.countries=countryStore.countries.filter(c=>c&&typeof c==='object');
+if(!countryStore.countries.length)countryStore={currentId:'country-1',countries:[{id:'country-1',name:'Ваша страна',state:deepCopy(initial)}]};
+if(!countryStore.countries.some(c=>c.id===countryStore.currentId))countryStore.currentId=countryStore.countries[0].id;
+let currentCountryId=countryStore.currentId;
+let s;
+const ADMIN_ACCESS_CODE='UDK-ADMIN-7F3A-91C2-14D'; // Измените эту строку, чтобы задать собственный код.
+let adminMode=false; // По умолчанию каждый пользователь работает без административных прав.
+const $=id=>document.getElementById(id);
+function msg(t){$('message').textContent=t}
+
+// Универсальные производственно-экономические единицы (ПЭЕ).
+// Денежные значения указаны в млрд ℑ за игровой год.
+const peeSectors = [
+  {id:'industry',name:'Промышленность',output:usdToImperial(1.20),share:0.42,jobs:1200,cost:usdToImperial(0.65)},
+  {id:'mining',name:'Добывающая промышленность',output:usdToImperial(0.90),share:0.55,jobs:650,cost:usdToImperial(0.55)},
+  {id:'agriculture',name:'Сельское хозяйство',output:usdToImperial(0.65),share:0.58,jobs:900,cost:usdToImperial(0.40)},
+  {id:'energy',name:'Энергетика',output:usdToImperial(0.80),share:0.48,jobs:420,cost:usdToImperial(0.75)},
+  {id:'construction',name:'Строительство',output:usdToImperial(1.00),share:0.50,jobs:1000,cost:usdToImperial(0.50)},
+  {id:'transport',name:'Транспорт и логистика',output:usdToImperial(0.75),share:0.62,jobs:800,cost:usdToImperial(0.45)},
+  {id:'services',name:'Сфера услуг',output:usdToImperial(0.70),share:0.68,jobs:1400,cost:usdToImperial(0.35)}
+];
+const peeDefault = {industry:20,mining:8,agriculture:10,energy:8,construction:8,transport:10,services:25};
+function ensureCountryState(state){
+  if(!state.productionUnits)state.productionUnits={...peeDefault};
+  if(state.baseGdp===undefined)state.baseGdp=state.gdp;
+  if(state.peeBaseRevenue===undefined)state.peeBaseRevenue=state.revenue;
+  if(!Array.isArray(state.gdpHistory)||!state.gdpHistory.length)state.gdpHistory=[state.gdp];
+  if(!Array.isArray(state.debtHistory)||!state.debtHistory.length)state.debtHistory=[state.debt];
+  if(!state.taxRates)state.taxRates={income:18,business:25};
+  if(state.keyRate===undefined)state.keyRate=2.0;
+  if(!Array.isArray(state.unemploymentHistory)||!state.unemploymentHistory.length)state.unemploymentHistory=[Number(state.unemployment)||6.2];
+  if(!Array.isArray(state.keyRateHistory)||!state.keyRateHistory.length)state.keyRateHistory=[Number(state.keyRate)||2.0];
+  if(!state.tradePartners)state.tradePartners={exports:[],imports:[]};
+  if(!Array.isArray(state.tradePartners.exports))state.tradePartners.exports=[];
+  if(!Array.isArray(state.tradePartners.imports))state.tradePartners.imports=[];
+  if(state.flagDataUrl===undefined)state.flagDataUrl='';
+  if(state.crestDataUrl===undefined)state.crestDataUrl='';
+  return state;
+}
+function migrateStateCurrency(rawState){
+  const state=ensureCountryState(rawState||deepCopy(initial));
+  if(Number(state.currencyVersion||0)>=CURRENCY_VERSION)return state;
+  const keys=['gdp','baseGdp','debt','reserves','revenue','spending','peeBaseRevenue'];
+  keys.forEach(key=>{if(Number.isFinite(Number(state[key])))state[key]=usdToImperial(Number(state[key]));});
+  ['gdpHistory','debtHistory'].forEach(key=>{state[key]=state[key].map(v=>usdToImperial(Number(v)||0));});
+  ['budget','uiBudgetDraft'].forEach(key=>{
+    if(state[key]&&typeof state[key]==='object')Object.keys(state[key]).forEach(k=>{if(Number.isFinite(Number(state[key][k])))state[key][k]=usdToImperial(Number(state[key][k]));});
+  });
+  ['exports','imports'].forEach(side=>{
+    state.tradePartners[side].forEach(row=>{if(Number.isFinite(Number(row.value)))row.value=usdToImperial(Number(row.value));});
+  });
+  state.currencyVersion=CURRENCY_VERSION;
+  return state;
+}
+function migrateTimeModel(rawState){
+  const state=ensureCountryState(rawState||deepCopy(initial));
+  if(Number(state.timeModelVersion||0)<TIME_MODEL_VERSION){
+    // Старые графики хранили годовые точки. Сохраняем их как архив, а новые графики начинаем с даты перехода.
+    state.annualArchive={
+      label:'Годовая история до перехода на 14-дневный цикл',
+      gdpHistory:[...(state.gdpHistory||[])],
+      debtHistory:[...(state.debtHistory||[])],
+      unemploymentHistory:[...(state.unemploymentHistory||[])],
+      keyRateHistory:[...(state.keyRateHistory||[])]
+    };
+    state.simDate=state.simDate||`${Number(state.year)||2026}-01-01`;
+    state.periodIndex=1;
+    state.gdpHistory=[Number(state.gdp)||0];
+    state.debtHistory=[Number(state.debt)||0];
+    state.unemploymentHistory=[Number(state.unemployment)||6.2];
+    state.keyRateHistory=[Number(state.keyRate)||2.0];
+    state.historyDates=[state.simDate];
+    state.growth=0;state.periodGrowth=0;state.annualizedGrowth=Number(state.annualizedGrowth)||3.5;
+    state.timeModelVersion=TIME_MODEL_VERSION;
+  }
+  if(!state.simDate)state.simDate=`${Number(state.year)||2026}-01-01`;
+  if(!Number.isFinite(Number(state.periodIndex))||Number(state.periodIndex)<1)state.periodIndex=1;
+  if(!Array.isArray(state.historyDates)||state.historyDates.length!==state.gdpHistory.length){
+    state.historyDates=state.gdpHistory.map((_,i)=>i===state.gdpHistory.length-1?state.simDate:state.simDate);
+  }
+  state.year=new Date(state.simDate+'T00:00:00Z').getUTCFullYear();
+  return state;
+}
+function addDaysISO(iso,days){
+  const date=new Date((iso||'2026-01-01')+'T00:00:00Z');
+  date.setUTCDate(date.getUTCDate()+days);
+  return date.toISOString().slice(0,10);
+}
+function formatSimDate(iso,withYear=true){
+  const date=new Date((iso||'2026-01-01')+'T00:00:00Z');
+  return new Intl.DateTimeFormat('ru-RU',withYear?{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}:{day:'2-digit',month:'2-digit',timeZone:'UTC'}).format(date);
+}
+// Migrate every saved country only after the PEE defaults and migration helpers exist.
+countryStore.countries.forEach((c,i)=>{
+  if(!c.id)c.id='country-migrated-'+(i+1);
+  if(!c.name)c.name='Государство '+(i+1);
+  c.state=migrateTimeModel(migrateStateCurrency(c.state||deepCopy(initial)));
+});
+s=migrateTimeModel(deepCopy(countryStore.countries.find(c=>c.id===currentCountryId).state||deepCopy(initial)));
+try{localStorage.setItem(COUNTRY_DB_KEY,JSON.stringify(countryStore));}catch(e){console.warn('Не удалось записать миграцию валюты в локальное хранилище.',e);}
+function saveCurrentCountry(){
+  if(!s||!countryStore)return;
+  const profile=countryStore.countries.find(c=>c.id===currentCountryId);
+  if(!profile)return;
+  const income=$('incomeTax'),business=$('businessTax');
+  if(income&&business)s.taxRates={income:+income.value,business:+business.value};
+  if(typeof budgetDefs!=='undefined'&&budgetDefs.length){
+    s.uiBudgetDraft={};
+    budgetDefs.forEach(([id])=>{const el=$(id);if(el)s.uiBudgetDraft[id]=+el.value;});
+  }
+  profile.state=deepCopy(s);
+  countryStore.currentId=currentCountryId;
+  try{localStorage.setItem(COUNTRY_DB_KEY,JSON.stringify(countryStore));return true;}catch(err){console.warn('Не удалось сохранить данные страны в localStorage',err);return false;}
+}
+function escapeCountryName(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function renderCountryPicker(){
+  const select=$('countrySelect');
+  if(!select)return;
+  select.innerHTML=countryStore.countries.map(c=>`<option value="${escapeCountryName(c.id)}">${escapeCountryName(c.name)}</option>`).join('');
+  select.value=currentCountryId;
+}
+function renderCountryRanking(){
+  const ranking=$('ranking');
+  if(!ranking)return;
+  const rows=countryStore.countries.map(c=>({id:c.id,name:c.name,gdp:Number(c.state&&c.state.gdp)||0})).sort((a,b)=>b.gdp-a.gdp);
+  ranking.innerHTML=rows.map((c,index)=>`<div class="country ${c.id===currentCountryId?'me':''}"><span>${index+1}. ${escapeCountryName(c.name)}</span><span>${short(c.gdp)}</span></div>`).join('');
+}
+
+
+function updateCountryBrand(){
+  const profile=countryStore.countries.find(c=>c.id===currentCountryId);
+  $('activeCountryName').textContent=profile?profile.name:'Государство';
+  const flag=s.flagDataUrl||'',crest=s.crestDataUrl||'';
+  $('flagPreview').hidden=!flag;$('flagPlaceholder').hidden=!!flag;
+  $('crestPreview').hidden=!crest;$('crestPlaceholder').hidden=!!crest;
+  if(flag)$('flagPreview').src=flag;else $('flagPreview').removeAttribute('src');
+  if(crest)$('crestPreview').src=crest;else $('crestPreview').removeAttribute('src');
+}
+function processEmblemFile(file,targetKey,maxSize){
+  if(!file)return;
+  if(!file.type.startsWith('image/')){alert('Выберите файл изображения.');return;}
+  const reader=new FileReader();
+  reader.onerror=()=>alert('Не удалось прочитать изображение.');
+  reader.onload=()=>{
+    const img=new Image();
+    img.onerror=()=>alert('Файл изображения повреждён или не поддерживается.');
+    img.onload=()=>{
+      const scale=Math.min(1,maxSize/Math.max(img.naturalWidth,img.naturalHeight));
+      const canvas=document.createElement('canvas');
+      const encode=(factor,quality)=>{canvas.width=Math.max(1,Math.round(img.naturalWidth*scale*factor));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale*factor));const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);return canvas.toDataURL('image/webp',quality);};
+      let data=encode(1,.76);
+      // Keep emblem data compact so multiple country profiles fit in browser storage.
+      if(data.length>280000)data=encode(.72,.68);
+      if(data.length>280000)data=encode(.50,.58);
+      const previous=s[targetKey];s[targetKey]=data;
+      const saved=saveCurrentCountry();
+      if(saved){updateCountryBrand();msg(targetKey==='flagDataUrl'?'Флаг сохранён в профиле государства.':'Герб сохранён в профиле государства.');}
+      else{s[targetKey]=previous;updateCountryBrand();alert('Браузер не смог сохранить изображение: возможно, закончилось место в локальном хранилище. Старое изображение оставлено без изменений.');}
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+$('flagUpload').addEventListener('change',e=>{processEmblemFile(e.target.files[0],'flagDataUrl',640);e.target.value='';});
+$('crestUpload').addEventListener('change',e=>{processEmblemFile(e.target.files[0],'crestDataUrl',512);e.target.value='';});
+$('removeFlag').addEventListener('click',()=>{s.flagDataUrl='';saveCurrentCountry();updateCountryBrand();msg('Флаг удалён из профиля текущего государства.');});
+$('removeCrest').addEventListener('click',()=>{s.crestDataUrl='';saveCurrentCountry();updateCountryBrand();msg('Герб удалён из профиля текущего государства.');});
+
+const tradePalette=['#54e2df','#ef7898','#e5d94e','#73e6a1','#b18bff','#f29d62','#6ca9e8','#d4a9cf','#9ebc8d','#d5d5d5'];
+const tradeEscape=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function drawTradePie(canvasId,legendId,rows){
+  const canvas=$(canvasId),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+  ctx.clearRect(0,0,w,h);
+  const valid=rows.map(r=>({name:String(r.name||'Без названия'),value:Math.max(0,Number(r.value)||0)})).filter(r=>r.value>0);
+  const total=valid.reduce((sum,r)=>sum+r.value,0);
+  if(!total){ctx.fillStyle='#9dc4c0';ctx.font='16px \"Segoe UI\",serif';ctx.textAlign='center';ctx.fillText('Добавьте торговых партнёров',w/2,h/2);$(legendId).innerHTML='<span class="notice">Данные пока не внесены.</span>';return 0;}
+  let angle=-Math.PI/2;const cx=w/2,cy=h/2,r=Math.min(h*.39,w*.27);
+  valid.forEach((item,i)=>{
+    const next=angle+(item.value/total)*Math.PI*2;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,angle,next);ctx.closePath();ctx.fillStyle=tradePalette[i%tradePalette.length];ctx.fill();
+    if((next-angle)>.28){const mid=(angle+next)/2;ctx.fillStyle='#071116';ctx.font='bold 13px \"Segoe UI\",serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(Math.round(item.value/total*100)+'%',cx+Math.cos(mid)*r*.66,cy+Math.sin(mid)*r*.66);}
+    angle=next;
+  });
+  $(legendId).innerHTML=valid.map((item,i)=>`<div class="trade-legend-item"><span class="trade-swatch" style="background:${tradePalette[i%tradePalette.length]}"></span><span>${tradeEscape(item.name)} · ${(item.value/total*100).toFixed(1)}%</span></div>`).join('');
+  return total;
+}
+function renderTradeSide(side){
+  const rows=s.tradePartners[side]||[];
+  const isExport=side==='exports';
+  const total=drawTradePie(isExport?'exportsPie':'importsPie',isExport?'exportsLegend':'importsLegend',rows);
+  $(isExport?'exportsTotal':'importsTotal').textContent=(isExport?'Экспорт: ':'Импорт: ')+money(total);
+  $(isExport?'exportsRows':'importsRows').innerHTML=rows.map((r,i)=>`<div class="trade-edit-row"><input type="text" maxlength="60" aria-label="Название торгового партнёра" placeholder="Государство-партнёр" data-trade-name="${side}" data-trade-index="${i}" value="${tradeEscape(r.name||'')}" ><input type="number" min="0" step="0.1" aria-label="Объём торговли в млрд ℑ" data-trade-value="${side}" data-trade-index="${i}" value="${Math.max(0,Number(r.value)||0)}" ><button type="button" title="Удалить партнёра" data-trade-remove="${side}" data-trade-index="${i}">×</button></div>`).join('');
+}
+function renderTrade(){renderTradeSide('exports');renderTradeSide('imports');}
+function drawTradeChartOnly(side){
+  const rows=s.tradePartners[side]||[];const isExport=side==='exports';
+  const total=drawTradePie(isExport?'exportsPie':'importsPie',isExport?'exportsLegend':'importsLegend',rows);
+  $(isExport?'exportsTotal':'importsTotal').textContent=(isExport?'Экспорт: ':'Импорт: ')+money(total);
+}
+document.addEventListener('input',e=>{
+  const nameInput=e.target.closest('[data-trade-name]'),valueInput=e.target.closest('[data-trade-value]');
+  const field=nameInput||valueInput;if(!field)return;
+  const side=field.dataset[nameInput?'tradeName':'tradeValue'];const index=Number(field.dataset.tradeIndex);
+  if(!s.tradePartners[side]||!s.tradePartners[side][index])return;
+  if(nameInput)s.tradePartners[side][index].name=nameInput.value;
+  else s.tradePartners[side][index].value=Math.max(0,Number(valueInput.value)||0);
+  drawTradeChartOnly(side);saveCurrentCountry();
+});
+document.addEventListener('click',e=>{
+  const add=e.target.closest('[data-trade-add]'),remove=e.target.closest('[data-trade-remove]');
+  if(add){const side=add.dataset.tradeAdd;s.tradePartners[side].push({name:'',value:0});renderTradeSide(side);saveCurrentCountry();}
+  if(remove){const side=remove.dataset.tradeRemove,index=Number(remove.dataset.tradeIndex);s.tradePartners[side].splice(index,1);renderTradeSide(side);saveCurrentCountry();}
+});
+
+function peeEfficiency(){
+  const economyBudget=(s.budget&&s.budget.economy!==undefined)?s.budget.economy:usdToImperial(22);
+  const scienceBudget=(s.budget&&s.budget.science!==undefined)?s.budget.science:usdToImperial(7);
+  return Math.max(.55,Math.min(1.15,.85+((economyBudget-usdToImperial(22))/USD_TO_IMPERIAL)*.003+((scienceBudget-usdToImperial(7))/USD_TO_IMPERIAL)*.004+(s.power-72)*.001));
+}
+function calculatePEE(){
+  const efficiency=peeEfficiency();
+  let total=0,output=0,valueAdded=0,jobs=0;
+  peeSectors.forEach(sec=>{
+    const count=Math.max(0,Number(s.productionUnits[sec.id]||0));
+    total+=count;
+    output+=count*sec.output*efficiency;
+    valueAdded+=count*sec.output*sec.share*efficiency;
+    jobs+=count*sec.jobs;
+  });
+  const incomeTax=+$('incomeTax').value||18;
+  const businessTax=+$('businessTax').value||25;
+  // Упрощённая игровая оценка: налог на фонд оплаты труда и налог на прибыль.
+  const taxes=valueAdded*(.45*incomeTax/100*.30+.35*businessTax/100);
+  return {total,output,valueAdded,jobs,taxes,efficiency};
+}
+function renderPEE(){
+  const p=calculatePEE();
+  $('peeTotal').textContent=p.total.toLocaleString('ru-RU');
+  $('peeOutput').textContent=money(p.output);
+  $('peeValueAdded').textContent=money(p.valueAdded);
+  $('peeJobs').textContent=p.jobs.toLocaleString('ru-RU');
+  $('peeTaxes').textContent=money(p.taxes);
+  $('peeAvailable').textContent=money(s.reserves);
+  $('peeEfficiency').textContent=(p.efficiency*100).toFixed(0)+'%';
+  $('peeRows').innerHTML=peeSectors.map(sec=>{
+    const count=Number(s.productionUnits[sec.id]||0);
+    const out=count*sec.output*p.efficiency;
+    const va=out*sec.share;
+    const workers=count*sec.jobs;
+    return `<tr style="border-bottom:1px solid #244e50">
+      <td style="padding:9px 6px">${sec.name}</td>
+      <td>${count}</td><td>${money(out)}</td><td>${money(va)}</td>
+      <td>${workers.toLocaleString('ru-RU')}</td>
+      <td style="white-space:nowrap"><button data-pee-add="${sec.id}" style="padding:5px 10px">＋ ПЭЕ</button> <button data-pee-remove="${sec.id}" style="padding:5px 10px">−</button></td>
+    </tr>`;
+  }).join('');
+}
+function syncProductionEconomy(){
+  const p=calculatePEE();
+  // Базовый ВВП сохраняется отдельно, чтобы ПЭЕ не прибавлялись повторно при каждом обновлении.
+  s.gdp=s.baseGdp+p.valueAdded;
+  s.revenue=s.peeBaseRevenue+p.taxes;
+}
+$('peeRows').addEventListener('click',e=>{
+  const add=e.target.closest('[data-pee-add]');
+  const remove=e.target.closest('[data-pee-remove]');
+  if(add){
+    const sec=peeSectors.find(x=>x.id===add.dataset.peeAdd);
+    if(s.reserves<sec.cost){$('peeMessage').textContent='Недостаточно ликвидных резервов для строительства этой ПЭЕ.';return;}
+    s.reserves-=sec.cost;
+    s.productionUnits[sec.id]=(s.productionUnits[sec.id]||0)+1;
+    $('peeMessage').textContent='Построена ПЭЕ отрасли «'+sec.name+'». Производственные мощности и налоговая база увеличены.';
+  }else if(remove){
+    const sec=peeSectors.find(x=>x.id===remove.dataset.peeRemove);
+    if((s.productionUnits[sec.id]||0)<=0)return;
+    s.productionUnits[sec.id]--;
+    $('peeMessage').textContent='Одна ПЭЕ отрасли «'+sec.name+'» выведена из эксплуатации. Производственные возможности сокращены.';
+  }else return;
+  syncProductionEconomy();
+  update();
+  renderPEE();
+});
+
+function update(){
+  if(typeof calculatePEE==='function'){syncProductionEconomy();renderPEE();}
+ // Последняя точка графика всегда соответствует текущему состоянию экономики.
+ // Поэтому инвестиции, погашение долга и другие решения видны сразу, не дожидаясь нового года.
+ if(s.gdpHistory.length){s.gdpHistory[s.gdpHistory.length-1]=s.gdp;}
+ if(s.debtHistory.length){s.debtHistory[s.debtHistory.length-1]=s.debt;}
+ if(s.unemploymentHistory&&s.unemploymentHistory.length){s.unemploymentHistory[s.unemploymentHistory.length-1]=s.unemployment;}
+ if(s.keyRateHistory&&s.keyRateHistory.length){s.keyRateHistory[s.keyRateHistory.length-1]=s.keyRate;}
+ if(!Number.isFinite(Number(s.growth)))s.growth=0;
+ $('yearLabel').textContent=formatSimDate(s.simDate,true)+' · период '+(s.periodIndex||1);$('gdp').textContent=money(s.gdp);$('growth').textContent=(Number(s.periodGrowth??s.growth)||0).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:3})+'%';$('debt').textContent=money(s.debt);$('deficit').textContent=money(s.spending-s.revenue);$('reserves').textContent=money(s.reserves);
+ $('revenue').textContent=money(s.revenue);$('spending').textContent=money(s.spending);$('incomeTaxRevenue').textContent=money(s.revenue*.713);$('businessTaxRevenue').textContent=money(s.revenue*.156);$('otherRevenue').textContent=money(s.revenue*.131);
+ const b=s.budget||{health:usdToImperial(30),education:usdToImperial(25),social:usdToImperial(24),security:usdToImperial(9)};
+ $('healthVal').textContent=money(b.health);$('educationVal').textContent=money(b.education);$('policeVal').textContent=money(b.security);$('pensionVal').textContent=money(b.social);$('socialTotal').textContent=money(b.social+b.health+b.education+b.security);
+ $('poverty').textContent=s.poverty.toFixed(1)+'%';$('approval').textContent=s.approval.toFixed(0)+'%';$('approvalBar').style.width=s.approval+'%';$('unemployment').textContent=s.unemployment.toFixed(1)+'%';$('inflation').textContent=s.inflation.toFixed(1)+'%';$('power').textContent=s.power.toFixed(0)+' / 100';$('interest').textContent=s.keyRate.toFixed(2)+'%';
+ drawSmoothChart('gdpChart',s.gdpHistory,'#76e4a4',' млрд ℑ');drawSmoothChart('debtChart',s.debtHistory,'#e77d9a',' млрд ℑ');drawSmoothChart('unemploymentChart',s.unemploymentHistory,'#e5d94e','%');drawSmoothChart('keyRateChart',s.keyRateHistory,'#b18bff','%');
+ updateCountryBrand();renderTrade();
+ $('marketGdp').textContent=short(s.gdp);
+ $('marketDebt').textContent=short(s.debt);
+ $('marketUnemployment').textContent=Number(s.unemployment).toFixed(1)+'%';
+ $('marketRate').textContent=Number(s.keyRate).toFixed(2)+'%';
+ saveCurrentCountry();
+ renderCountryRanking();
+}
+function drawSmoothChart(id,data,color,suffix){
+  const canvas=$(id);if(!canvas)return;
+  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+  ctx.clearRect(0,0,w,h);
+  const values=(Array.isArray(data)&&data.length?data:[0]).map(v=>Number(v)||0);
+  const rawMin=Math.min(...values),rawMax=Math.max(...values);
+  const pad=(rawMax-rawMin)*.14||Math.max(Math.abs(rawMax)*.06,.5);
+  const min=rawMin-pad,max=rawMax+pad;
+  const left=48,right=w-16,top=18,bottom=h-30;
+  ctx.strokeStyle='#285b5c';ctx.lineWidth=1;
+  for(let i=0;i<5;i++){const y=top+i*(bottom-top)/4;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();}
+  ctx.fillStyle='#9dc4c0';ctx.font='12px \"Segoe UI\",serif';ctx.textAlign='right';ctx.textBaseline='middle';
+  ctx.fillText(max.toFixed(1)+suffix,left-7,top);ctx.fillText(((max+min)/2).toFixed(1)+suffix,left-7,(top+bottom)/2);ctx.fillText(min.toFixed(1)+suffix,left-7,bottom);
+  const pts=values.map((v,i)=>({x:values.length===1?(left+right)/2:left+i*(right-left)/(values.length-1),y:bottom-(v-min)/(max-min)*(bottom-top)}));
+  if(pts.length>1){
+    ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+    for(let i=0;i<pts.length-1;i++){
+      const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+      const cp1x=p1.x+(p2.x-p0.x)/6,cp1y=p1.y+(p2.y-p0.y)/6;
+      const cp2x=p2.x-(p3.x-p1.x)/6,cp2y=p2.y-(p3.y-p1.y)/6;
+      ctx.bezierCurveTo(cp1x,cp1y,cp2x,cp2y,p2.x,p2.y);
+    }
+    ctx.strokeStyle=color;ctx.lineWidth=3;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();
+  }
+  pts.forEach(pt=>{ctx.beginPath();ctx.arc(pt.x,pt.y,3.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();});
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font='11px \"Segoe UI\",serif';ctx.fillStyle='#7fa9a5';
+  const dates=Array.isArray(s.historyDates)?s.historyDates:[];
+  const startLabel=dates.length?formatSimDate(dates[0],false):'старт';
+  const endLabel=dates.length?formatSimDate(dates[dates.length-1],false):formatSimDate(s.simDate,false);
+  ctx.fillText(startLabel,left,bottom+20);ctx.textAlign='right';ctx.fillText(endLabel,right,bottom+20);
+}
+const budgetDefs=[
+ ['social','Социальная политика и пенсионное обеспечение',usdToImperial(24),0,usdToImperial(70)],
+ ['health','Здравоохранение',usdToImperial(30),0,usdToImperial(80)],
+ ['education','Образование',usdToImperial(25),0,usdToImperial(80)],
+ ['defense','Национальная оборона',usdToImperial(14),0,usdToImperial(60)],
+ ['security','Нацбезопасность и правоохранительная деятельность',usdToImperial(9),0,usdToImperial(40)],
+ ['economy','Национальная экономика: транспорт, связь, сельское хозяйство, энергетика',usdToImperial(22),0,usdToImperial(90)],
+ ['housing','Жилищно-коммунальное хозяйство (ЖКХ)',usdToImperial(12),0,usdToImperial(50)],
+ ['government','Госуправление, суды и дипломатия',usdToImperial(10),0,usdToImperial(45)],
+ ['debtService','Обслуживание государственного долга',usdToImperial(8),0,usdToImperial(60)],
+ ['science','Наука и фундаментальные исследования',usdToImperial(7),0,usdToImperial(50)],
+ ['environment','Охрана окружающей среды',usdToImperial(4),0,usdToImperial(35)],
+ ['culture','Культура и кинематография',usdToImperial(4),0,usdToImperial(30)],
+ ['sport','Физическая культура и спорт',usdToImperial(3),0,usdToImperial(25)],
+ ['media','Средства массовой информации (СМИ)',usdToImperial(2),0,usdToImperial(20)],
+ ['transfers','Трансферты регионам и муниципалитетам',usdToImperial(23),0,usdToImperial(80)]
+];
+const budget={};
+$('budgetControls').innerHTML=budgetDefs.map(([id,label,value,min,max])=>{budget[id]=value;return `<div class="control budget-control"><label><span>${label}</span><b class="budget-value"><span id="${id}Text">${value.toFixed(2)} млрд ℑ</span><small id="${id}Share">0,0% бюджета</small></b></label><input id="${id}" type="range" min="${min}" max="${max}" step="0.01" value="${value}"><div class="budget-share-track"><span id="${id}ShareBar"></span></div></div>`}).join('');
+function restoreCountryControls(){
+  const rates=s.taxRates||{income:18,business:25};
+  $('incomeTax').value=rates.income;
+  $('businessTax').value=rates.business;
+  $('incomeTaxText').textContent=rates.income+'%';
+  $('businessTaxText').textContent=rates.business+'%';
+  budgetDefs.forEach(([id,,defaultValue])=>{
+    const saved=(s.uiBudgetDraft&&s.uiBudgetDraft[id]!==undefined)?s.uiBudgetDraft[id]:(s.budget&&s.budget[id]!==undefined?s.budget[id]:defaultValue);
+    $(id).value=saved;
+  });
+  refreshBudget();
+}
+function makeNewCountryState(){
+  const state=deepCopy(initial);
+  const baselineDate=(s&&s.simDate)?s.simDate:'2026-01-01';
+  state.simDate=baselineDate;state.year=new Date(baselineDate+'T00:00:00Z').getUTCFullYear();state.periodIndex=1;state.timeModelVersion=TIME_MODEL_VERSION;
+  state.gdpHistory=[state.gdp];state.debtHistory=[state.debt];state.unemploymentHistory=[state.unemployment];state.keyRateHistory=[state.keyRate];state.historyDates=[baselineDate];state.tradePartners={exports:[],imports:[]};state.flagDataUrl='';state.crestDataUrl='';
+  state.productionUnits={...peeDefault};
+  state.baseGdp=state.gdp;
+  state.peeBaseRevenue=state.revenue;
+  state.currencyVersion=CURRENCY_VERSION;
+  state.taxRates={income:18,business:25};
+  state.uiBudgetDraft={};
+  budgetDefs.forEach(([id,,value])=>state.uiBudgetDraft[id]=value);
+  return state;
+}
+function activateCountry(id){
+  if(id===currentCountryId)return true;
+  const target=countryStore.countries.find(c=>c.id===id);
+  if(!target)return false;
+  if(!saveCurrentCountry()){
+    renderCountryPicker();
+    alert('Не удалось сохранить текущее государство. Переключение отменено, чтобы не потерять изменения. Освободите место в хранилище браузера и повторите попытку.');
+    return false;
+  }
+  currentCountryId=id;
+  countryStore.currentId=id;
+  s=migrateTimeModel(ensureCountryState(deepCopy(target.state||makeNewCountryState())));
+  restoreCountryControls();
+  renderCountryPicker();
+  update();
+  if(adminMode)refreshAdminPanel();
+  msg('Загружено государство: '+target.name+'. Все его сохранённые показатели и решения восстановлены.');
+  return true;
+}
+renderCountryPicker();
+ensureCountryState(s);
+$('countrySelect').addEventListener('change',e=>{if(!activateCountry(e.target.value))renderCountryPicker();});
+$('addCountry').addEventListener('click',()=>{
+  const name=prompt('Введите название нового государства:');
+  if(name===null)return;
+  const clean=name.trim();
+  if(!clean){alert('Название государства не может быть пустым.');return;}
+  if(countryStore.countries.some(c=>c.name.toLocaleLowerCase()===clean.toLocaleLowerCase())){alert('Государство с таким названием уже существует.');return;}
+  if(!saveCurrentCountry()){alert('Не удалось сохранить текущее государство. Создание новой страны отменено, чтобы не потерять изменения.');return;}
+  const id='country-'+Date.now()+'-'+Math.floor(Math.random()*100000);
+  countryStore.countries.push({id,name:clean,state:makeNewCountryState()});
+  currentCountryId=id;s=migrateTimeModel(ensureCountryState(deepCopy(countryStore.countries[countryStore.countries.length-1].state)));
+  renderCountryPicker();restoreCountryControls();update();
+  if(adminMode)refreshAdminPanel();
+  msg('Создано новое государство «'+clean+'» с независимой экономической статистикой.');
+});
+$('renameCountry').addEventListener('click',()=>{
+  const profile=countryStore.countries.find(c=>c.id===currentCountryId);
+  const name=prompt('Новое название государства:',profile.name);
+  if(name===null)return;
+  const clean=name.trim();
+  if(!clean){alert('Название государства не может быть пустым.');return;}
+  if(countryStore.countries.some(c=>c.id!==currentCountryId&&c.name.toLocaleLowerCase()===clean.toLocaleLowerCase())){alert('Государство с таким названием уже существует.');return;}
+  profile.name=clean;renderCountryPicker();renderCountryRanking();updateCountryBrand();saveCurrentCountry();
+  msg('Государство переименовано в «'+clean+'». Его статистика сохранена.');
+});
+$('deleteCountry').addEventListener('click',()=>{
+  if(countryStore.countries.length<=1){alert('Нельзя удалить последнее государство. Создайте другое государство перед удалением этого профиля.');return;}
+  const profile=countryStore.countries.find(c=>c.id===currentCountryId);
+  if(!confirm('Удалить государство «'+profile.name+'» вместе со всей его сохранённой статистикой?'))return;
+  if(!saveCurrentCountry()){alert('Не удалось сохранить данные перед удалением. Операция отменена.');return;}
+  countryStore.countries=countryStore.countries.filter(c=>c.id!==currentCountryId);
+  const next=countryStore.countries[0];currentCountryId=next.id;countryStore.currentId=next.id;
+  s=migrateTimeModel(ensureCountryState(deepCopy(next.state)));restoreCountryControls();renderCountryPicker();update();
+  if(adminMode)refreshAdminPanel();
+  msg('Профиль удалён. Загружено государство «'+next.name+'».');
+});
+const sumBudget=()=>budgetDefs.reduce((a,[id])=>a+Math.max(0,Number($(id).value)||0),0);
+const totalBudgetValue=()=>sumBudget()+OTHER_MANDATORY_EXPENSES;
+function refreshBudget(){
+ const total=totalBudgetValue();
+ budgetDefs.forEach(([id])=>{
+   const amount=Math.max(0,Number($(id).value)||0);
+   const share=total>0?amount/total*100:0;
+   $(id+'Text').textContent=money(amount);
+   $(id+'Share').textContent=share.toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1})+'% бюджета';
+   $(id+'ShareBar').style.width=Math.max(0,Math.min(100,share))+'%';
+ });
+ const otherShare=total>0?OTHER_MANDATORY_EXPENSES/total*100:0;
+ $('budgetOtherText').textContent=money(OTHER_MANDATORY_EXPENSES)+' · '+otherShare.toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+ $('budgetSum').textContent=money(total);
+ $('budgetPercent').textContent=total>0?'100,0% распределено':'0,0% распределено';
+}
+['incomeTax','businessTax'].forEach(id=>$(id).addEventListener('input',()=>{$(id+'Text').textContent=$(id).value+'%';saveCurrentCountry();}));
+budgetDefs.forEach(([id])=>$(id).addEventListener('input',()=>{refreshBudget();saveCurrentCountry();}));
+$('apply').onclick=()=>{
+ let tax=+$('incomeTax').value,biz=+$('businessTax').value,vals={};
+ budgetDefs.forEach(([id])=>vals[id]=+$ (id).value);
+ // Доходы растут с налоговыми ставками; чрезмерная нагрузка постепенно ослабляет деловую активность.
+ const taxBaseEffect=Math.max(.65,1-Math.max(0,tax-22)*.012-Math.max(0,biz-28)*.009);
+ s.peeBaseRevenue=usdToImperial((123.64+tax*1.35+biz*.72)*taxBaseEffect);
+ s.revenue=s.peeBaseRevenue+calculatePEE().taxes;
+ s.taxRates={income:tax,business:biz};
+ s.spending=totalBudgetValue(); // сумма 15 статей и прочих обязательных расходов
+ s.budget=vals;
+ s.approval=Math.max(5,Math.min(95,s.approval+((vals.health+vals.education+vals.social-usdToImperial(79))/USD_TO_IMPERIAL)*.035-(tax-18)*.22));
+ s.power=Math.max(1,Math.min(100,s.power+((vals.economy-usdToImperial(22))/USD_TO_IMPERIAL)*.045+((vals.science-usdToImperial(7))/USD_TO_IMPERIAL)*.06+((vals.defense-usdToImperial(14))/USD_TO_IMPERIAL)*.025));
+ msg('Бюджет утверждён. Все 15 статей расходов пересчитаны; дефицит и динамика долга обновлены.');
+ update();refreshBudget();
+};
+$('nextYear').onclick=()=>{
+ let b=s.budget||{economy:usdToImperial(22),education:usdToImperial(25),science:usdToImperial(7),health:usdToImperial(30),environment:usdToImperial(4),social:usdToImperial(24),security:usdToImperial(9)};
+ // Базовая формула задаёт годовой темп, который переводится в эквивалент одного 14-дневного шага.
+ const annualGrowth=2.4+((b.economy-usdToImperial(22))/USD_TO_IMPERIAL)*.055+((b.education-usdToImperial(25))/USD_TO_IMPERIAL)*.025+((b.science-usdToImperial(7))/USD_TO_IMPERIAL)*.045+((b.health-usdToImperial(30))/USD_TO_IMPERIAL)*.012+((b.environment-usdToImperial(4))/USD_TO_IMPERIAL)*.008-(+$('incomeTax').value-18)*.065-(s.debt/Math.max(1,s.gdp))*1.4+(Math.random()-.5)*1.0;
+ const oldGdp=s.gdp;
+ const periodRate=(Math.pow(Math.max(.01,1+annualGrowth/100),SIMULATION_STEP_DAYS/365)-1)*100;
+ s.annualizedGrowth=annualGrowth;
+ s.baseGdp*=1+periodRate/100;
+ s.gdp=s.baseGdp+calculatePEE().valueAdded;
+ s.periodGrowth=oldGdp?((s.gdp/oldGdp)-1)*100:periodRate;
+ s.growth=s.periodGrowth;
+ // Доходы и расходы бюджета заданы в годовом выражении, поэтому на один шаг приходится 1/26 годового сальдо.
+ const annualBalance=s.revenue-s.spending;
+ s.debt=Math.max(0,s.debt-annualBalance/SIMULATION_STEPS_PER_YEAR);
+ s.reserves=Math.max(0,s.reserves+annualBalance*.12/SIMULATION_STEPS_PER_YEAR);
+ s.unemployment=Math.max(2,Math.min(25,s.unemployment+(-annualGrowth*.12+(Math.random()-.5)*.4)/SIMULATION_STEPS_PER_YEAR));
+ s.inflation=Math.max(.5,Math.min(20,s.inflation+((s.spending>s.revenue?.25:-.12)+(Math.random()-.5)*.3)/SIMULATION_STEPS_PER_YEAR));
+ s.keyRate=Math.max(.5,Math.min(25,s.keyRate+(s.inflation-3)*.10/SIMULATION_STEPS_PER_YEAR));
+ s.poverty=Math.max(3,Math.min(45,s.poverty+(-((b.health-usdToImperial(30))/USD_TO_IMPERIAL)*.025-((b.education-usdToImperial(25))/USD_TO_IMPERIAL)*.03-((b.social-usdToImperial(24))/USD_TO_IMPERIAL)*.018+(s.unemployment-6)*.08)/SIMULATION_STEPS_PER_YEAR));
+ s.approval=Math.max(1,Math.min(99,s.approval+(annualGrowth*.35-(s.spending>s.revenue?1.1:-.4)+((b.security-usdToImperial(9))/USD_TO_IMPERIAL)*.025)/SIMULATION_STEPS_PER_YEAR));
+ s.power=Math.max(1,Math.min(100,s.power+annualGrowth*.12/SIMULATION_STEPS_PER_YEAR));
+ s.simDate=addDaysISO(s.simDate,SIMULATION_STEP_DAYS);
+ s.year=new Date(s.simDate+'T00:00:00Z').getUTCFullYear();
+ s.periodIndex=(Number(s.periodIndex)||1)+1;
+ s.gdpHistory.push(s.gdp);s.debtHistory.push(s.debt);s.unemploymentHistory.push(s.unemployment);s.keyRateHistory.push(s.keyRate);s.historyDates.push(s.simDate);
+ s.gdpHistory=s.gdpHistory.slice(-26);s.debtHistory=s.debtHistory.slice(-26);s.unemploymentHistory=s.unemploymentHistory.slice(-26);s.keyRateHistory=s.keyRateHistory.slice(-26);s.historyDates=s.historyDates.slice(-26);
+ msg('Наступил следующий период: '+formatSimDate(s.simDate,true)+'. Прошло 14 дней; показатели, бюджетное сальдо и графики обновлены.');
+ update();
+};
+$('payDebt').onclick=()=>{if(s.reserves<ACTION_COST){msg('Недостаточно резервов: требуется '+money(ACTION_COST)+'.');return}s.reserves-=ACTION_COST;s.debt=Math.max(0,s.debt-ACTION_COST);msg('Вы погасили '+money(ACTION_COST)+' государственного долга.');update()};
+$('invest').onclick=()=>{if(s.reserves<ACTION_COST){msg('Недостаточно резервов: требуется '+money(ACTION_COST)+'.');return}s.reserves-=ACTION_COST;s.baseGdp+=usdToImperial(2.5);s.gdp=s.baseGdp+calculatePEE().valueAdded;s.power=Math.min(100,s.power+1);msg('Инвестиции увеличили базовый ВВП на '+money(usdToImperial(2.5))+'.');update()};
+$('stimulus').onclick=()=>{s.baseGdp+=usdToImperial(3);s.gdp=s.baseGdp+calculatePEE().valueAdded;s.reserves=Math.max(0,s.reserves-usdToImperial(3));s.approval=Math.min(99,s.approval+2);msg('Пакет поддержки бизнеса: ВВП вырос, резервы сократились на '+money(usdToImperial(3))+'.');update()};
+$('austerity').onclick=()=>{s.spending=Math.max(0,s.spending-usdToImperial(8));s.approval=Math.max(1,s.approval-3);msg('Режим экономии: расходы снижены на '+money(usdToImperial(8))+', одобрение правительства упало.');update()};
+$('reset').onclick=()=>{if(confirm('Сбросить экономику только текущего государства? Остальные страны останутся без изменений.')){s=makeNewCountryState();restoreCountryControls();update();msg('Экономика текущего государства сброшена. Остальные профили сохранены.')}};
+
+// ------------------------------------------------------------
+// ADMIN CONSOLE: manual management of each country's indicators.
+// ------------------------------------------------------------
+const adminMetricDefs=[
+  ['gdp','ВВП государства','млрд ℑ'],
+  ['debt','Национальный долг','млрд ℑ'],
+  ['reserves','Ликвидные резервы','млрд ℑ'],
+  ['revenue','Доходы бюджета за год','млрд ℑ'],
+  ['spending','Расходы бюджета за год','млрд ℑ'],
+  ['unemployment','Безработица','%'],
+  ['inflation','Инфляция','%'],
+  ['keyRate','Ключевая ставка','%'],
+  ['poverty','Уровень бедности','%'],
+  ['approval','Одобрение правительства','%'],
+  ['power','Экономическая мощь','из 100'],
+  ['annualizedGrowth','Годовой темп роста ВВП','%']
+];
+function adminNumber(value){
+  const n=Number(value);
+  return Number.isFinite(n)?n:0;
+}
+function adminInputMarkup(id,label,value,unit,step='0.01'){
+  return `<label class="admin-field"><span>${label}</span><div class="admin-input-wrap"><input type="number" data-admin-metric="${id}" value="${adminNumber(value)}" step="${step}"/><small>${unit}</small></div></label>`;
+}
+function populateAdminPanel(){
+  $('adminCoreFields').innerHTML=adminMetricDefs.map(([key,label,unit])=>adminInputMarkup(key,label,s[key],unit,key==='power'?'1':'0.01')).join('');
+  const rates=s.taxRates||{income:18,business:25};
+  $('adminTaxFields').innerHTML=
+    adminInputMarkup('taxIncome','Подоходный налог',rates.income,'%','0.1')+
+    adminInputMarkup('taxBusiness','Налог на бизнес',rates.business,'%','0.1');
+  $('adminBudgetFields').innerHTML=budgetDefs.map(([id,label,defaultValue])=>{
+    const val=(s.uiBudgetDraft&&s.uiBudgetDraft[id]!==undefined)?s.uiBudgetDraft[id]:(s.budget&&s.budget[id]!==undefined?s.budget[id]:defaultValue);
+    return adminInputMarkup('budget:'+id,label,val,'млрд ℑ','0.01');
+  }).join('');
+  $('adminPeeFields').innerHTML=peeSectors.map(sec=>adminInputMarkup('pee:'+sec.id,sec.name,s.productionUnits[sec.id]||0,'ПЭЕ','1')).join('');
+  $('adminBudgetSync').checked=true;
+}
+function setAdminMode(enabled){
+  adminMode=!!enabled;
+  $('adminToggle').textContent=adminMode?'🔓 Администратор: ВЫЙТИ':'🔒 Войти как администратор';
+  $('adminToggle').title=adminMode?'Завершить административный сеанс':'Для входа потребуется код доступа';
+  $('adminToggle').setAttribute('aria-pressed',String(adminMode));
+  $('adminToggle').classList.toggle('is-active',adminMode);
+  $('adminPanel').hidden=!adminMode;
+  $('adminStatusText').textContent=adminMode?'АДМИН-РЕЖИМ АКТИВЕН':'АДМИН-РЕЖИМ ОТКЛЮЧЁН';
+
+  // Только административные настройки закрыты для обычных пользователей.
+  // Игровые функции остаются активными: бюджет, налоги, следующий период,
+  // строительство ПЭЕ, торговые партнёры и экономические решения.
+  const adminOnlySelectors=['#addCountry','#renameCountry','#deleteCountry','#reset',
+    '#flagUpload','#crestUpload','#removeFlag','#removeCrest'];
+  document.querySelectorAll(adminOnlySelectors.join(',')).forEach(el=>{el.disabled=!adminMode;});
+  document.querySelectorAll('.emblem-actions').forEach(el=>el.classList.toggle('is-locked',!adminMode));
+
+  if(adminMode){populateAdminPanel();$('adminMessage').textContent='Доступ подтверждён. Можно редактировать показатели выбранного государства.';}
+  else{$('adminMessage').textContent='Административный режим закрыт. Игровая панель продолжает работать в обычном режиме.';}
+}
+function refreshAdminPanel(){
+  populateAdminPanel();
+  $('adminMessage').textContent='Поля обновлены из профиля «'+(countryStore.countries.find(c=>c.id===currentCountryId)?.name||'Государство')+'».';
+}
+function applyAdminChanges(){
+  if(!adminMode)return;
+  const values={};
+  document.querySelectorAll('[data-admin-metric]').forEach(input=>{values[input.dataset.adminMetric]=adminNumber(input.value);});
+  const finiteOr=(key,fallback)=>Number.isFinite(values[key])?values[key]:fallback;
+  const requestedGdp=Math.max(0,finiteOr('gdp',s.gdp));
+  const requestedRevenue=finiteOr('revenue',s.revenue);
+  const requestedSpending=Math.max(0,finiteOr('spending',s.spending));
+  s.debt=Math.max(0,finiteOr('debt',s.debt));
+  s.reserves=Math.max(0,finiteOr('reserves',s.reserves));
+  s.unemployment=Math.max(0,Math.min(100,finiteOr('unemployment',s.unemployment)));
+  s.inflation=Math.max(0,Math.min(100,finiteOr('inflation',s.inflation)));
+  s.keyRate=Math.max(0,Math.min(100,finiteOr('keyRate',s.keyRate)));
+  s.poverty=Math.max(0,Math.min(100,finiteOr('poverty',s.poverty)));
+  s.approval=Math.max(0,Math.min(100,finiteOr('approval',s.approval)));
+  s.power=Math.max(0,Math.min(100,finiteOr('power',s.power)));
+  s.annualizedGrowth=Math.max(-100,Math.min(500,finiteOr('annualizedGrowth',s.annualizedGrowth||0)));
+
+  const income=Math.max(0,Math.min(100,values.taxIncome??(s.taxRates?.income??18)));
+  const business=Math.max(0,Math.min(100,values.taxBusiness??(s.taxRates?.business??25)));
+  $('incomeTax').min=0;$('incomeTax').max=100;$('incomeTax').value=income;
+  $('businessTax').min=0;$('businessTax').max=100;$('businessTax').value=business;
+  $('incomeTaxText').textContent=income+'%';$('businessTaxText').textContent=business+'%';
+  s.taxRates={income,business};
+
+  const newBudget={};
+  budgetDefs.forEach(([id,,defaultValue,,defaultMax])=>{
+    const input=document.querySelector(`[data-admin-metric="budget:${id}"]`);
+    const value=Math.max(0,input?adminNumber(input.value):defaultValue);
+    const slider=$(id);
+    slider.max=String(Math.max(Number(defaultMax),value));
+    slider.value=String(value);
+    newBudget[id]=value;
+  });
+  s.uiBudgetDraft={...newBudget};
+  s.budget={...newBudget};
+
+  peeSectors.forEach(sec=>{
+    const input=document.querySelector(`[data-admin-metric="pee:${sec.id}"]`);
+    if(input)s.productionUnits[sec.id]=Math.max(0,Math.floor(adminNumber(input.value)));
+  });
+
+  const pee=calculatePEE();
+  // The headline GDP includes value added by the PEE sector.
+  const gdpFloor=pee.valueAdded;
+  s.baseGdp=Math.max(0,requestedGdp-gdpFloor);
+  s.gdp=s.baseGdp+pee.valueAdded;
+  // Total revenue entered by the admin includes PEE tax receipts.
+  s.peeBaseRevenue=requestedRevenue-pee.taxes;
+  s.revenue=requestedRevenue;
+  s.spending=$('adminBudgetSync').checked?totalBudgetValue():requestedSpending;
+  s.adminLastEditedAt=new Date().toISOString();
+  refreshBudget();
+  update();
+  refreshAdminPanel();
+  const warning=requestedGdp<gdpFloor?' Введённый ВВП был ниже добавленной стоимости ПЭЕ, поэтому установлен минимально допустимый ВВП.' : '';
+  $('adminMessage').textContent='Изменения применены и сохранены для выбранного государства.'+warning;
+  msg('Администратор обновил экономические показатели государства. Изменения сохранены в его профиле.');
+}
+function openAdminLogin(){
+  const dialog=$('adminLoginDialog');
+  $('adminAccessInput').value='';
+  $('adminLoginError').textContent='';
+  if(typeof dialog.showModal==='function')dialog.showModal();
+  else{
+    const entered=prompt('Введите код администратора:');
+    if(entered===ADMIN_ACCESS_CODE){setAdminMode(true);msg('Вход администратора выполнен.');}
+    else if(entered!==null){alert('Неверный код доступа.');}
+  }
+  $('adminAccessInput').focus();
+}
+$('adminToggle').addEventListener('click',()=>{
+  if(adminMode){setAdminMode(false);msg('Административный сеанс завершён. Обычная панель продолжает работать.');}
+  else{openAdminLogin();}
+});
+$('adminLoginForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const entered=$('adminAccessInput').value;
+  if(entered===ADMIN_ACCESS_CODE){
+    setAdminMode(true);
+    $('adminLoginDialog').close();
+    msg('Код принят. Права администратора предоставлены до завершения сеанса или перезагрузки страницы.');
+  }else{
+    $('adminLoginError').textContent='Неверный код. Проверьте ввод и попробуйте ещё раз.';
+    $('adminAccessInput').select();
+  }
+});
+$('adminLoginCancel').addEventListener('click',()=>$('adminLoginDialog').close());
+$('adminReload').addEventListener('click',refreshAdminPanel);
+$('adminApply').addEventListener('click',applyAdminChanges);
+
+s=migrateStateCurrency(s);if(!s.growth)s.growth=3.5;restoreCountryControls();refreshBudget();renderCountryPicker();populateAdminPanel();setAdminMode(false);update();
+</script>
+</body></html>
